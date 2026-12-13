@@ -6,7 +6,8 @@ Jednoosobowa bijatyka przeglądarkowa z motywem studenckim (projekt zaliczeniowy
 
 **Gra:** https://aoszczepalski.github.io/student-the-fighter/
 **Autotest w przeglądarce:** https://aoszczepalski.github.io/student-the-fighter/testy.html
-**Projekt ekranów (Figma):** link w `docs/LINKI.md` (uzupełniany po publikacji)
+**Projekt ekranów (Figma, podgląd):** https://www.figma.com/design/cKxbZakia82HpblmSYBLT0/Student-The-Fighter---ekrany
+**Repozytorium:** https://github.com/aoszczepalski/student-the-fighter
 
 ![Arena w deszczu](docs/zrzuty/03-arena-deszcz.png)
 
