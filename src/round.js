@@ -40,6 +40,7 @@ export class Runda {
     const dmg = LEKCJA.superCios;
     this.wrog.hp = Math.max(0, this.wrog.hp - dmg);
     this.gracz.hp = Math.min(WALKA.hp, this.gracz.hp + LEKCJA.leczenie);
+    this.gracz.stat.ciosy++;
     this.gracz.stat.trafienia++;
     this.wrog.stat.otrzymane += dmg;
     const z = { typ: 'super', dmg, x: this.wrog.x, y: this.wrog.y, leczenie: LEKCJA.leczenie };

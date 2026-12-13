@@ -36,14 +36,14 @@ export function rysujStart(c, ui, obrazy, czas, etykietaPogody) {
 
   // postacie
   const bob = Math.sin(czas * 2.4) * 6;
-  rysujObraz(c, obrazy.postawa, 190, 560 + bob, 330, 1);
-  rysujObraz(c, obrazy.boss, 1090, 560 - bob, 340, -1);
-  tekstKontur(c, POSTACIE.gracz.nazwa, 190, 600, Math.round(24 * ui.skala), '900', KOLOR.hpGracz, KOLOR.noc, 7);
-  tekstKontur(c, POSTACIE.wrog.nazwa, 1090, 600, Math.round(24 * ui.skala), '900', '#D9C4FA', KOLOR.noc, 7);
+  rysujObraz(c, obrazy.postawa, 165, 560 + bob, 330, 1);
+  rysujObraz(c, obrazy.boss, 1115, 560 - bob, 340, -1);
+  tekstKontur(c, POSTACIE.gracz.nazwa, 165, 600, Math.round(24 * ui.skala), '900', KOLOR.hpGracz, KOLOR.noc, 7);
+  tekstKontur(c, POSTACIE.wrog.nazwa, 1115, 600, Math.round(24 * ui.skala), '900', '#D9C4FA', KOLOR.noc, 7);
 
   // tytuł
   const p = clamp(czas / 0.6, 0, 1);
-  c.save(); c.translate(SZER / 2, 78); const s = easeOutBack(p); c.scale(s, s);
+  c.save(); c.translate(SZER / 2, 78); const s = 0.8 + 0.2 * easeOutBack(p); c.scale(s, s);
   tekstKontur(c, 'STUDENT THE FIGHTER', 0, 0, 74, '900', KOLOR.zloto, KOLOR.noc, 16);
   c.restore();
   tekstKontur(c, 'Ninja Potęg i Pierwiastków  |  matninja.pl', SZER / 2, 136, Math.round(24 * ui.skala), '800', KOLOR.pergamin, KOLOR.noc, 6);
@@ -65,7 +65,7 @@ export function rysujStart(c, ui, obrazy, czas, etykietaPogody) {
   });
 
   // instrukcja sterowania
-  const iy = 538, iw = 720, ix = SZER / 2 - iw / 2;
+  const iy = 538, iw = 744, ix = SZER / 2 - iw / 2;
   rr(c, ix, iy, iw, 128, 18); c.fillStyle = 'rgba(253,246,227,0.94)'; c.fill();
   c.lineWidth = 4; c.strokeStyle = KOLOR.granat; c.stroke();
   tekst(c, 'Sterowanie', ix + 24, iy + 24, Math.round(22 * ui.skala), '900', KOLOR.granat, 'left');
@@ -75,7 +75,7 @@ export function rysujStart(c, ui, obrazy, czas, etykietaPogody) {
   ];
   linie.forEach(([klaw, opis], i) => {
     const kol = i % 4, rz = Math.floor(i / 4);
-    let kx = ix + 20 + kol * 176, ky = iy + 62 + rz * 40;
+    let kx = ix + 20 + kol * 182, ky = iy + 62 + rz * 40;
     for (const k of klaw) kx = klawisz(c, kx, ky, k, ui.skala) + 6;
     tekst(c, opis, kx + 2, ky, Math.round(17 * ui.skala), '800', KOLOR.granat, 'left');
   });

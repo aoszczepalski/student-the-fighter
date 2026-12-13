@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head><meta charset="UTF-8"><title>Test panelu zadań (wszystkie 44)</title></head>
+<body style="margin:0;background:#1A2238">
+<canvas id="c" width="1280" height="720"></canvas>
+<script type="module">
+// Strona pomocnicza testu E2E: otwiera panel z każdym zadaniem, odpowiada z klawiatury poprawnie i błędnie, rysuje panel.
+import { Panel } from '../../src/panel.js';
+import { przygotujZadania } from '../../src/questions.js';
+import { wczytajObraz } from '../../src/assets.js';
+
+export function klawiszeOdpowiedzi(z, poprawnie) {
+  const p = z.poprawna;
+  if (!Array.isArray(p)) {
+    const litery = z.typ === 'ABCD' ? ['A', 'B', 'C', 'D'] : ['A', 'B', 'C', 'D', 'E'];
+    return [(poprawnie ? p : litery.find(l => l !== p)).toLowerCase()];
+  }
+  const przeciwny = { P: 'F', F: 'P', A: 'B', B: 'A', C: 'D', D: 'C', TAK: 'NIE', NIE: 'TAK' };
+  const k = v => v === 'TAK' ? 't' : v === 'NIE' ? 'n' : v.toLowerCase();
+  if (poprawnie) return [k(p[0]), k(p[1])];
+  if (z.typ === 'TN_ABC') return [k(p[0]), p[1] === 'A' ? 'b' : 'a'];
+  return [k(p[0]), k(przeciwny[p[1]])];
+}
+
+window.sprawdzWszystkie = async () => {
+  const json = await (await fetch('../../assets/questions.json')).json();
+  const zadania = przygotujZadania(json);
+  const c = document.getElementById('c').getContext('2d');
+  const wyniki = [];
+  for (const z of zadania) {
+    const im = await wczytajObraz('../../' + z.obrazek);
+    const r = { id: z.id, typ: z.typ, obraz: !!(im && im.width > 0) };
+    for (const poprawnie of [true, false]) {
+      const p = new Panel();
+      p.otworz(z, im, 'Test');
+      let stan = null;
+      for (const k of klawiszeOdpowiedzi(z, poprawnie)) stan = p.klawisz(k);
+      r[poprawnie ? 'commitDobrze' : 'commitZle'] = stan;
+      r[poprawnie ? 'dobrze' : 'zle'] = stan === 'commit' ? p.sprawdz() : null;
+      p.krok(1); p.rysuj(c, {});
+    }
+    wyniki.push(r);
+  }
+  return wyniki;
+};
+window.gotowe = true;
+</script>
+</body>
+</html>

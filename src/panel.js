@@ -117,8 +117,8 @@ export class Panel {
     c.save(); c.shadowColor = 'rgba(0,0,0,0.35)'; c.shadowBlur = 18; c.shadowOffsetY = 12;
     rr(c, PANEL.X, PANEL.Y, PANEL.W, PANEL.H, 24); c.fillStyle = KOLOR.pergamin; c.fill(); c.restore();
     rr(c, PANEL.X, PANEL.Y, PANEL.W, PANEL.H, 24); c.lineWidth = 6; c.strokeStyle = KOLOR.granat; c.stroke();
-    tekst(c, this.naglowek, PANEL.X + 28, PANEL.Y + 30, 24, '700', KOLOR.granat, 'left');
-    tekst(c, (NAZWY_SWIATOW[this.zadanie.swiat] || '') + '  |  zadanie ' + this.zadanie.id, PANEL.X + PANEL.W - 28, PANEL.Y + 30, 20, '700', KOLOR.niebieski, 'right');
+    if (!this.wynik) tekst(c, this.naglowek, PANEL.X + 28, PANEL.Y + 30, 24, '700', KOLOR.granat, 'left');
+    if (!this.wynik) tekst(c, (NAZWY_SWIATOW[this.zadanie.swiat] || '') + '  |  zadanie ' + this.zadanie.id, PANEL.X + PANEL.W - 28, PANEL.Y + 30, 20, '700', KOLOR.niebieski, 'right');
     c.strokeStyle = 'rgba(44,62,107,0.25)'; c.lineWidth = 2; c.beginPath(); c.moveTo(PANEL.X + 20, PANEL.Y + 50); c.lineTo(PANEL.X + PANEL.W - 20, PANEL.Y + 50); c.stroke();
 
     const im = this.obraz, oy = PANEL.Y + 58, dwu = this.etykietyRzedow !== null, maxH = dwu ? 335 : 400;
@@ -159,12 +159,12 @@ export class Panel {
 
     if (this.wynik) {
       const dobrze = this.wynik === 'dobrze';
-      const bw = 560, bx = SZER / 2 - bw / 2, by = PANEL.Y - 30;
-      rr(c, bx, by, bw, 64, 20); c.fillStyle = dobrze ? KOLOR.dobrze : KOLOR.pergamin; c.fill();
+      const bw = PANEL.W - 24, bx = PANEL.X + 12, by = PANEL.Y + 6;
+      rr(c, bx, by, bw, 46, 18); c.fillStyle = dobrze ? KOLOR.dobrze : KOLOR.pergamin; c.fill();
       c.lineWidth = 5; c.strokeStyle = dobrze ? KOLOR.pergamin : KOLOR.granat; c.stroke();
       const kol = dobrze ? '#FFFFFF' : KOLOR.granat;
-      if (dobrze) ptaszek(c, bx + 44, by + 32, 16, kol, 7); else krzyzyk(c, bx + 44, by + 32, 13, kol, 7);
-      tekst(c, dobrze ? 'DOBRZE! Super cios shurikenem!' : 'Poprawna odpowiedź: ' + tekstOdpowiedzi(this.zadanie), bx + 76, by + 33, 26, '900', kol, 'left');
+      if (dobrze) ptaszek(c, bx + 36, by + 23, 13, kol, 6); else krzyzyk(c, bx + 36, by + 23, 11, kol, 6);
+      tekst(c, dobrze ? 'DOBRZE! Super cios shurikenem!' : 'Źle. Poprawna odpowiedź: ' + tekstOdpowiedzi(this.zadanie) + ' (zapamiętaj ją)', bx + 64, by + 24, 24, '900', kol, 'left');
     }
     c.restore();
   }
