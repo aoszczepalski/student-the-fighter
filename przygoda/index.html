@@ -431,7 +431,7 @@ const Scena = {
     this.bossObj = (nrSwiata === 4) ? { worldX: (bramki.length - 1) * KROK_PX + PRZESZKODA_X + 190 } : null;
   },
 
-  /* ---------- ŚWIAT 1: górskie dojo (ciepłe brązy + granat) ---------- */
+  /* == ŚWIAT 1: górskie dojo (ciepłe brązy + granat) == */
   _tloDojoDaleko(c) {
     const h = WYS - HUD_H;
     const g = c.createLinearGradient(0, 0, 0, h);
@@ -485,7 +485,7 @@ const Scena = {
     }
   },
 
-  /* ---------- ŚWIAT 2: kosmos (granat + fiolet + gwiazdy) ---------- */
+  /* == ŚWIAT 2: kosmos (granat + fiolet + gwiazdy) == */
   _tloKosmosDaleko(c) {
     const h = WYS - HUD_H;
     const g = c.createLinearGradient(0, 0, 0, h);
@@ -539,7 +539,7 @@ const Scena = {
     }
   },
 
-  /* ---------- ŚWIAT 3: bambusowy las (zieleń + szmaragd + mgła) ---------- */
+  /* == ŚWIAT 3: bambusowy las (zieleń + szmaragd + mgła) == */
   _tloLasDaleko(c) {
     const h = WYS - HUD_H;
     const g = c.createLinearGradient(0, 0, 0, h);
@@ -584,7 +584,7 @@ const Scena = {
     }
   },
 
-  /* ---------- FINAŁ: złota sala tronowa ---------- */
+  /* == FINAŁ: złota sala tronowa == */
   _tloFinalDaleko(c) {
     const h = WYS - HUD_H;
     const g = c.createLinearGradient(0, 0, 0, h);
@@ -627,7 +627,7 @@ const Scena = {
     }
   },
 
-  /* ---------- PRZESZKODY (rysowane proceduralnie, potem „rozbijane") ---------- */
+  /* == PRZESZKODY (rysowane proceduralnie, potem „rozbijane") == */
   _rysujPrzeszkode(nrSwiata, i) {
     const cv = this._nowyCanvas(240, 300);
     const c = cv.getContext('2d');
@@ -759,7 +759,7 @@ const Scena = {
     c.fillStyle = '#8C6519'; c.beginPath(); c.arc(120, 180, 16, 0, 7); c.fill();
   },
 
-  /* ---------- CHECKPOINTY (lampion / gwiazda / latarnia) ---------- */
+  /* == CHECKPOINTY (lampion / gwiazda / latarnia) == */
   _rysujCheckpoint(nrSwiata) {
     const cv = this._nowyCanvas(120, 260);
     const c = cv.getContext('2d');
@@ -797,7 +797,7 @@ const Scena = {
     return cv;
   },
 
-  /* ---------- BRAMY KOŃCOWE ŚWIATÓW ---------- */
+  /* == BRAMY KOŃCOWE ŚWIATÓW == */
   _rysujBrame(nrSwiata) {
     const cv = this._nowyCanvas(340, 420);
     const c = cv.getContext('2d');
@@ -1379,7 +1379,7 @@ const Ekrany = {
     return h && mx >= h.x && mx <= h.x + h.w && my >= h.y && my <= h.y + h.h;
   },
 
-  /* --- tło menu: panorama gór z dojo (gradient + proste kształty) --- */
+  /* == tło menu: panorama gór z dojo (gradient + proste kształty) == */
   tloMenu(c) {
     const g = c.createLinearGradient(0, 0, 0, WYS);
     g.addColorStop(0, '#FFD98E'); g.addColorStop(0.5, '#F7B267'); g.addColorStop(1, '#E08E45');
@@ -1402,7 +1402,7 @@ const Ekrany = {
     c.fillStyle = '#1A2238'; c.fillRect(0, WYS - 60, SZER, 60);
   },
 
-  /* --- HUD rozgrywki --- */
+  /* == HUD rozgrywki == */
   hud(c, gra, czas) {
     c.save();
     // podkład pod półprzezroczysty pasek (żeby nie prześwitywała poprzednia klatka)
@@ -1461,7 +1461,7 @@ const Gra = {
   stanPoprzedni: null,   // dla pauzy / potwierdzenia
   czas: 0,               // zegar globalny (performance.now w chwili klatki)
 
-  // --- stan rozgrywki (bieżący świat) ---
+  // == stan rozgrywki (bieżący świat) ==
   swiat: 1,
   bramki: [],
   idx: 0,                // indeks bieżącej bramki (0-based)
@@ -1487,7 +1487,7 @@ const Gra = {
     this.marszStart += delta;
   },
 
-  /* ---------- nawigacja ---------- */
+  /* == nawigacja == */
   doMenu() { this.stan = 'menu'; Efekty.stopKonfetti(); this._ustawPrzyciskiMenu(); },
   _ustawPrzyciskiMenu() {
     const x = SZER / 2 - 210, w = 420, h = 80, y0 = 430;
@@ -1515,7 +1515,7 @@ const Gra = {
     this.doMapy(); // wszystko ukończone
   },
 
-  /* ---------- start świata ---------- */
+  /* == start świata == */
   async startSwiata(nr) {
     this.swiat = nr;
     this.stan = 'ladowanieSwiata';
@@ -1562,7 +1562,7 @@ const Gra = {
     this.startMarszu();
   },
 
-  /* ---------- marsz między bramkami ---------- */
+  /* == marsz między bramkami == */
   startMarszu() {
     this.faza = 'marsz';
     this.cameraOd = (this.idx - 1) * KROK_PX;
@@ -1583,7 +1583,7 @@ const Gra = {
     Ninja.poza = 'idle';
   },
 
-  /* ---------- otwarcie zadania ---------- */
+  /* == otwarcie zadania == */
   otworzZadanie() {
     this.faza = 'zadanie';
     this.proby = 0;
@@ -1591,7 +1591,7 @@ const Gra = {
     Panel.otworz(this.bramki[this.idx], this.idx + 1, this.bramki.length, this.swiat);
   },
 
-  /* ---------- obsługa odpowiedzi ---------- */
+  /* == obsługa odpowiedzi == */
   zatwierdzOdpowiedz() {
     this.limitCzasu = 0;
     const zad = this.bramki[this.idx];
@@ -1683,7 +1683,7 @@ const Gra = {
     Ekrany.ustawPrzyciski(przyciski);
   },
 
-  /* ---------- koniec świata / zwycięstwo ---------- */
+  /* == koniec świata / zwycięstwo == */
   _koniecSwiata() {
     const razem = this.bramki.length;
     this.punkty += PKT_BONUS_SWIATA; // bonus ukończenia świata
@@ -1725,7 +1725,7 @@ const Gra = {
     ]);
   },
 
-  /* ---------- pauza (Esc) ---------- */
+  /* == pauza (Esc) == */
   pauza() {
     if (this.stan !== 'gra') return;
     this.stanPoprzedni = this.stan;
@@ -1744,7 +1744,7 @@ const Gra = {
     Ekrany.ustawPrzyciski([]);
   },
 
-  /* ---------- aktualizacja logiki ---------- */
+  /* == aktualizacja logiki == */
   aktualizuj(dt, teraz) {
     this.czas = teraz;
     if (this.stan === 'pauza' || this.stan === 'potwierdz') return; // świat stoi
@@ -1792,7 +1792,7 @@ const Gra = {
     }
   },
 
-  /* ---------- rysowanie ---------- */
+  /* == rysowanie == */
   rysuj(c) {
     const teraz = this.czas;
     switch (this.stan) {
@@ -2479,7 +2479,7 @@ const Wrogowie = {
     return cv;
   },
 
-  /* --- Kukła Bum: manekin treningowy + bandana + gniewne brwi (§5.2) --- */
+  /* == Kukła Bum: manekin treningowy + bandana + gniewne brwi (§5.2) == */
   _rysKukla(c) {
     c.fillStyle = '#8C5A33'; c.fillRect(105, 60, 30, 240);
     c.fillStyle = '#A9713F';
@@ -2505,7 +2505,7 @@ const Wrogowie = {
     c.fillStyle = '#E74C3C'; c.beginPath(); c.arc(120, 78, 6, 0, 7); c.fill();
   },
 
-  /* --- Meteor-Golem: skała + oczy + usta-szczelina (§5.2); wariant Omega: znak Ω --- */
+  /* == Meteor-Golem: skała + oczy + usta-szczelina (§5.2); wariant Omega: znak Ω == */
   _rysGolem(c, omega) {
     c.fillStyle = '#5A6482';
     c.beginPath(); c.arc(120, 190, 95, 0, 7); c.fill();
@@ -2531,7 +2531,7 @@ const Wrogowie = {
     }
   },
 
-  /* --- Duch Pierwiastka: półprzezroczysta kropla ze znakiem √ (§5.2) --- */
+  /* == Duch Pierwiastka: półprzezroczysta kropla ze znakiem √ (§5.2) == */
   _rysDuch(c) {
     const g = c.createLinearGradient(0, 60, 0, 290);
     g.addColorStop(0, 'rgba(253,246,227,0.9)');
@@ -2560,7 +2560,7 @@ const Wrogowie = {
     c.fillText('√', 120, 205);
   },
 
-  /* --- Tengu Pierwiastek: ptak-ninja ze znakiem ∛ (§5.2) --- */
+  /* == Tengu Pierwiastek: ptak-ninja ze znakiem ∛ (§5.2) == */
   _rysTengu(c) {
     // skrzydła (trójkąty)
     c.fillStyle = '#22315A';
@@ -3022,7 +3022,7 @@ Object.assign(Efekty, {
 
 /* ============ PODMIANY v2: Zapis, Audio, Dane, Zasoby, Scena, Ninja, Panel, Efekty-zegar ============ */
 
-/* --- [3] ZAPIS: nowe pola addytywnie (§10.2); klucz i stare pola NIETKNIĘTE --- */
+/* == [3] ZAPIS: nowe pola addytywnie (§10.2); klucz i stare pola NIETKNIĘTE == */
 Zapis.dane = { odblokowane: [1], gwiazdki: {}, rekordy: {}, mute: false,
   styl: 'katana', odblokStyle: ['katana'], dialogi: {}, rekordSparingu: 0, trybWyzwania: false, szybkaKontra: false };
 Zapis.wczytaj = function () {
@@ -3057,7 +3057,7 @@ Zapis.wyczysc = function () {
   catch (e) { this.dostepny = false; }
 };
 
-/* --- [4] AUDIO: nowe dźwięki OPCJONALNE + obowiązkowe fallbacki (§11.2) --- */
+/* == [4] AUDIO: nowe dźwięki OPCJONALNE + obowiązkowe fallbacki (§11.2) == */
 Audio_.nazwy = ['ding', 'buzz', 'whoosh', 'gong', 'fanfara', 'muzyka_tla', 'hit', 'puf', 'telegraf'];
 Audio_.FALLBACK = { hit: 'whoosh', puf: 'gong', telegraf: 'buzz' };
 Audio_.VOL = { puf: 0.3, telegraf: 0.3 };
@@ -3076,7 +3076,7 @@ Audio_.tempoMuzyki = function (rate) {
   if (a) { try { a.playbackRate = rate; } catch (e) {} }
 };
 
-/* --- [5] ZASOBY: nowe sprite'y + miękkie sloty klatek (§3.5, §11.1) --- */
+/* == [5] ZASOBY: nowe sprite'y + miękkie sloty klatek (§3.5, §11.1) == */
 Zasoby.SPRITY = ['idle', 'krok', 'zwoj', 'zwoj_gwiazdy', 'atak', 'radosc', 'machanie',
   'potkniecie', 'medytacja', 'wskazuje', 'lina', 'pochodnia', 'boss', 'mysli',
   'wrog_uczen', 'wrog_adept', 'wrog_lowca', 'wrog_cien',
@@ -3095,7 +3095,7 @@ Zasoby.ladujZadania = async function (lista) {
   await Promise.all(brak.map(z => this._ladujObraz(z.obrazek).then(im => { this.zadaniaImg[z.id] = im; })));
 };
 
-/* --- [6] DANE: loader v1/v2 - defaulty pól wrog/fala/trudnosc/tagi (§10.1) --- */
+/* == [6] DANE: loader v1/v2 - defaulty pól wrog/fala/trudnosc/tagi (§10.1) == */
 Dane.przygotuj = function (json) {
   this.zadania = json.zadania || [];
   this.wersja = json.wersja || 1;
@@ -3112,7 +3112,7 @@ Dane.przygotuj = function (json) {
   for (const s of [1, 2, 3, 4]) this.bramki[s].sort((a, b) => a.bramka - b.bramka);
 };
 
-/* --- [7] SCENA: cache warstw per świat (SPARING przełącza tła bez przebudowy) --- */
+/* == [7] SCENA: cache warstw per świat (SPARING przełącza tła bez przebudowy) == */
 Scena._cacheSwiatow = {};
 Scena._zbudujOryg = Scena.zbuduj;
 Scena.zbuduj = function (nrSwiata, bramki) {
@@ -3142,7 +3142,7 @@ Scena.zbuduj = function (nrSwiata, bramki) {
   this.bossObj = null; // encja Senseia zarządzana przez Wrogowie (arena §8)
 };
 
-/* --- [8] NINJA v2: kanały transformacji + walk cycle §3.6 + style --- */
+/* == [8] NINJA v2: kanały transformacji + walk cycle §3.6 + style == */
 Ninja.enc = { x: NINJA_X, y: 0, rot: 0, sx: 1, sy: 1, alpha: 1 };
 Ninja.flip = false;
 Ninja.ostKlatka = -1;
@@ -3193,7 +3193,7 @@ Ninja.rysuj = function (c, _x, stopyY, wysokosc, czas, idzie) {
   c.restore();
 };
 
-/* --- [9] PANEL v2: opad przy kontrze + strzałki rzędów + ✓/✕ (§12 [9]) --- */
+/* == [9] PANEL v2: opad przy kontrze + strzałki rzędów + ✓/✕ (§12 [9]) == */
 Panel.opad = 0;          // 0..1 → translate 40% wys. + alpha 0.15
 Panel.opusc = function () { Tween.do(this, { opad: 1 }, { czas: 250, easing: 'outCubic' }); };
 Panel.podnies = function () { Tween.do(this, { opad: 0 }, { czas: 250, easing: 'outCubic' }); };
@@ -3229,7 +3229,7 @@ Efekty.pokazPopup = function (tekst) { this.popup = { tekst, start: Gra.czas }; 
 Efekty.pekajSerce = function (indeks) { this.serceAnim = { indeks, start: Gra.czas }; };
 
 Object.assign(Gra, {
-  /* --- nowe pola v2 --- */
+  /* == nowe pola v2 == */
   czas: 0,                    // AKUMULATOR czasu gry (pauza/hit-stop zatrzymują)
   swiatSceny: 1,              // świat aktualnej scenografii (sparing podmienia)
   seria: 0, seriaPek: 0, seriaPuls: 0,
@@ -3720,7 +3720,7 @@ Object.assign(Gra, {
 /* ============ [11+12] EKRANY i STANY v2: dialog, plansza, dojo, sparing, render sceny ============ */
 
 Object.assign(Gra, {
-  /* ---------- DIALOG (§7.1) ---------- */
+  /* == DIALOG (§7.1) == */
   startDialog(kolejka, cb, tlo) {
     this.stanPoprzedni = this.stan;
     this.dial = { kolejka, i: 0, znaki: 0, cb, tlo: tlo || 'menu' };
@@ -3744,7 +3744,7 @@ Object.assign(Gra, {
     if (cb) cb(); else this.doMenu();
   },
 
-  /* ---------- GRAJ z menu: intro przy pierwszym razie (§2) ---------- */
+  /* == GRAJ z menu: intro przy pierwszym razie (§2) == */
   grajPierwszyNieukonczony() {
     const startuj = () => {
       for (const s of [1, 2, 3, 4]) {
@@ -3760,7 +3760,7 @@ Object.assign(Gra, {
     } else startuj();
   },
 
-  /* ---------- DOJO (§9.2) ---------- */
+  /* == DOJO (§9.2) == */
   doDojo() {
     this.stan = 'dojo';
     const przyciski = [{ x: 24, y: WYS - 96, w: 220, h: 72, etyk: TXT.menu, akcja: () => this.doMenu() }];
@@ -3784,7 +3784,7 @@ Object.assign(Gra, {
     return false;
   },
 
-  /* ---------- SPARING (§9.3) ---------- */
+  /* == SPARING (§9.3) == */
   startSparingu() {
     const pula = [];
     for (const s of Zapis.dane.odblokowane) for (const z of Dane.bramki[s]) pula.push(z);
@@ -3812,7 +3812,7 @@ Object.assign(Gra, {
     ]);
   },
 
-  /* ---------- AKTUALIZACJA v2 (zegar-akumulator) ---------- */
+  /* == AKTUALIZACJA v2 (zegar-akumulator) == */
   aktualizuj(dt, _terazIgnorowane) {
     if (this.stan === 'pauza' || this.stan === 'potwierdz') return;   // świat i zegar stoją
     this.czas += dt;
@@ -3883,7 +3883,7 @@ Object.assign(Gra, {
     }
   },
 
-  /* ---------- RYSOWANIE v2 ---------- */
+  /* == RYSOWANIE v2 == */
   rysuj(c) {
     const teraz = this.czas;
     switch (this.stan) {
@@ -4093,7 +4093,7 @@ Object.assign(Gra, {
     Efekty.rysujKonfetti(c);
   },
 
-  /* ---------- rysowanie dodatków ---------- */
+  /* == rysowanie dodatków == */
   _rysujGadke(c, g, teraz) {
     const enc = g.enc;
     const w = 640, hh = 110;
@@ -4152,7 +4152,7 @@ Object.assign(Gra, {
     c.restore();
   },
 
-  /* ---------- DIALOG render (§7.1) ---------- */
+  /* == DIALOG render (§7.1) == */
   _rysujDialog(c, teraz) {
     const d = this.dial;
     const kw = d.kolejka[d.i];
@@ -4216,7 +4216,7 @@ Object.assign(Gra, {
     c.fillText('klik / Enter - dalej', SZER / 2, WYS - 24);
   },
 
-  /* ---------- PLANSZA ŚWIATA (§6.6) ---------- */
+  /* == PLANSZA ŚWIATA (§6.6) == */
   _rysujPlansze(c, teraz) {
     const p = this.plansza;
     const nr = p.nr;
@@ -4256,7 +4256,7 @@ Object.assign(Gra, {
     }
   },
 
-  /* ---------- DOJO render (§9.2) ---------- */
+  /* == DOJO render (§9.2) == */
   _rysujDojo(c, teraz) {
     Ekrany.tloMenu(c);
     c.fillStyle = 'rgba(26,34,56,0.35)';
@@ -4303,7 +4303,7 @@ Object.assign(Gra, {
     });
   },
 
-  /* ---------- porażka: dopisek mentora (§7.6) ---------- */
+  /* == porażka: dopisek mentora (§7.6) == */
   _rysujPorazke(c, teraz) {
     c.fillStyle = 'rgba(26,34,56,0.6)'; c.fillRect(0, 0, SZER, WYS);
     const w = 800, h = 420, x = SZER / 2 - w / 2, y = WYS / 2 - h / 2;
@@ -4322,7 +4322,7 @@ Object.assign(Gra, {
     c.fillText(TXT2.mentorPorazka, SZER / 2, y + 318);
   },
 
-  /* ---------- koniec świata/sparingu: tytuł + toast stylu ---------- */
+  /* == koniec świata/sparingu: tytuł + toast stylu == */
   _rysujKoniecSwiata(c, teraz) {
     c.fillStyle = 'rgba(26,34,56,0.55)'; c.fillRect(0, 0, SZER, WYS);
     const w = 800, h = 520, x = SZER / 2 - w / 2, y = WYS / 2 - h / 2;
@@ -4354,7 +4354,7 @@ Object.assign(Gra, {
 
 /* ============ [13][14] WEJŚCIE + PĘTLA v2, HUD, menu/mapa, poprawki przepływów ============ */
 
-/* --- poprawki przepływów F5b (owijki) --- */
+/* == poprawki przepływów F5b (owijki) == */
 /* boss: HP 0 → cutscena zamiast standardowego pokonania */
 Gra._poTrafieniuBaza = Gra._poTrafieniu;
 Gra._poTrafieniu = function (enc, zad) {
@@ -4414,7 +4414,7 @@ Gra.przesunCzasy = function (delta) {
   Tween.przesun(delta);
 };
 
-/* --- MENU v2: 4 przyciski (z DOJO) --- */
+/* == MENU v2: 4 przyciski (z DOJO) == */
 Gra._ustawPrzyciskiMenu = function () {
   const x = SZER / 2 - 210, w = 420, h = 72;
   Ekrany.ustawPrzyciski([
@@ -4424,7 +4424,7 @@ Gra._ustawPrzyciskiMenu = function () {
     { x, y: 638, w, h, etyk: TXT2.dojo, akcja: () => this.doDojo() }
   ]);
 };
-/* --- MAPA v2: przycisk SPARING (§9.3) + prefetch kolejnego świata (OŚ 10) --- */
+/* == MAPA v2: przycisk SPARING (§9.3) + prefetch kolejnego świata (OŚ 10) == */
 Gra._ustawPrzyciskiMapa = function () {
   const przyciski = [{ x: 24, y: WYS - 96, w: 220, h: 72, etyk: TXT.menu, akcja: () => this.doMenu() }];
   if (Zapis.dane.gwiazdki[1]) {
@@ -4439,7 +4439,7 @@ Gra._ustawPrzyciskiMapa = function () {
   }
 };
 
-/* --- HUD v2: kapsuła serii (§9.1) + ścieżka do Senseia (§12 [11]) --- */
+/* == HUD v2: kapsuła serii (§9.1) + ścieżka do Senseia (§12 [11]) == */
 Ekrany.hudBaza = Ekrany.hud;
 Ekrany.hud = function (c, gra, czas) {
   this.hudBaza(c, gra, czas);
@@ -4478,7 +4478,7 @@ Ekrany.hud = function (c, gra, czas) {
   }
 };
 
-/* --- Panel: ✓/✕ na P/F i TAK/NIE + strzałka rzędów dwurzędowych (dostępność §14.1.10) --- */
+/* == Panel: ✓/✕ na P/F i TAK/NIE + strzałka rzędów dwurzędowych (dostępność §14.1.10) == */
 Panel._rysujV1 = Panel._rysujOryg;
 Panel._rysujOryg = function (c, mysz, czas) {
   this._rysujV1(c, mysz, czas);
@@ -4512,7 +4512,7 @@ Panel._rysujOryg = function (c, mysz, czas) {
   c.restore();
 };
 
-/* --- WEJŚCIE v2 --- */
+/* == WEJŚCIE v2 == */
 Wejscie._klikBaza = Wejscie.klik;
 Wejscie.klik = function (mx, my) {
   if (Gra.stan === 'dialog') {
@@ -4561,7 +4561,7 @@ Wejscie._aktualizujHover = function () {
   if (Gra.stan === 'dialog' || Gra.stan === 'planszaSwiata') this.canvas.style.cursor = 'pointer';
 };
 
-/* --- PĘTLA v2: hit-stop + slow-mo (mnożnik dt) + cap dPR=2 (§3.7, §3.8) --- */
+/* == PĘTLA v2: hit-stop + slow-mo (mnożnik dt) + cap dPR=2 (§3.7, §3.8) == */
 Petla.dopasuj = function () {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const w = window.innerWidth, h = window.innerHeight;
@@ -4586,14 +4586,14 @@ Petla.klatka = function (t) {
   requestAnimationFrame(tt => this.klatka(tt));
 };
 
-/* --- haki testowe v2 (§12) --- */
+/* == haki testowe v2 (§12) == */
 Object.assign(window.NINJA_TEST, {
   Wrogowie, Tween, Ninja, TXT2, WROGOWIE_DEF, STYLE_DEF,
   dialog: n => { for (let i = 0; i < n; i++) Gra.dialogDalej(); },
   ustawSerie: n => { Gra.seria = n; }
 });
 
-/* --- inicjalizacja modułów v2 (przed start()) --- */
+/* == inicjalizacja modułów v2 (przed start()) == */
 Tween.init();
 Wrogowie.init();
 Efekty.initV2();

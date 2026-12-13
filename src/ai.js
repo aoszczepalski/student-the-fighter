@@ -14,6 +14,7 @@ export class Przeciwnik {
     this.chceSkok = false;
     this.kontra = false;
     this.poprzZamach = false;
+    this.poprzLadowanie = false;
     this.doDecyzji = 0;
     this.zamiar = 'zblizaj';   // 'zblizaj' | 'stoj' | 'cofaj' | 'blok'
     this.blokDo = 0;
@@ -70,6 +71,10 @@ export class Przeciwnik {
     // kontra: zaraz po udanym bloku (rywal odbity) przeciwnik od razu decyduje ponownie
     if (gracz.odbicie > 0 && this.zamiar === 'blok') { this.doDecyzji = Math.min(this.doDecyzji, 0.05); this.blokDo = 0; }
     if (gracz.odbicie > 0 && wZasiegu && ja.przerwa <= 0 && !ster.atak && this.rng() < this.cfg.karanie * 0.2) { ster.atak = true; ster.kontra = true; }
+    // kara za lądowanie: gracz spada blisko ziemi albo właśnie wylądował, więc nie zdąży ani skoczyć, ani uderzyć
+    const laduje = (gracz.vy < 0 && gracz.y < 90) || gracz.ladowanie > 0.08;
+    if (laduje && !this.poprzLadowanie && wZasiegu && ja.przerwa <= 0 && ja.y <= 0 && !ster.atak && this.rng() < this.cfg.karanie) { ster.atak = true; ster.kontra = true; this.zamiar = 'stoj'; }
+    this.poprzLadowanie = laduje;
     return ster;
   }
 }

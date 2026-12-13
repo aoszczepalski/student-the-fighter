@@ -22,6 +22,7 @@ export const WALKA = {
   wysokosc: 210,
   odrzut: 46,             // px odepchnięcia po trafieniu (wypycha z zasięgu, trzeba znów podejść)
   ogluszenieMs: 170,      // po trafieniu bez bloku
+  ladowanieMs: 280,      // po wylądowaniu ze skoku chwila bez ataku i bez kolejnego skoku (skok to unik, nie darmowy cios)
   odbicieMs: 380,         // atakujący, który trafi w blok, jest odbity i chwilę bezbronny (kontra dla blokującego)
   unikWysokosc: 70,       // cios z ziemi nie trafia rywala, który jest w powietrzu wyżej niż 70 px (skok = unik)
   czasRundyS: 99,

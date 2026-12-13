@@ -144,7 +144,7 @@ function drzewo(c, x, y, s, P) {
   c.fillStyle = P.drzewo[1]; c.beginPath(); c.arc(x - 18 * s, y - 190 * s, 26 * s, 0, 7); c.fill();
 }
 
-/* ---------- warstwa ruchoma ---------- */
+/* == warstwa ruchoma == */
 export class PogodaRuchoma {
   constructor() {
     this.rng = utworzRng(9);

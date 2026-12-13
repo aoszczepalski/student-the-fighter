@@ -6,7 +6,7 @@ Jednoosobowa bijatyka przeglądarkowa z motywem studenckim (projekt zaliczeniowy
 
 **Gra:** https://aoszczepalski.github.io/student-the-fighter/
 **Autotest w przeglądarce:** https://aoszczepalski.github.io/student-the-fighter/testy.html
-**Projekt ekranów (Figma, podgląd):** https://www.figma.com/design/cKxbZakia82HpblmSYBLT0/Student-The-Fighter---ekrany
+**Ekrany w Figmie (podgląd, 5 ramek 1280x720 ze zrzutów gry):** https://www.figma.com/design/cKxbZakia82HpblmSYBLT0/Student-The-Fighter---ekrany
 **Repozytorium:** https://github.com/aoszczepalski/student-the-fighter
 
 ![Arena w deszczu](docs/zrzuty/03-arena-deszcz.png)
@@ -34,10 +34,10 @@ Całą rundę i kolejną rundę da się rozegrać samą klawiaturą. Mysz dział
 - Każdy zawodnik ma 100 HP. Cios zadaje 10 obrażeń i trafia, gdy odstęp między postaciami (od krawędzi do krawędzi) jest nie większy niż 110 px, a atakujący patrzy na rywala.
 - Między ciosami jest przerwa 450 ms. Spacja wciśnięta tuż przed końcem przerwy jest zapamiętana przez 150 ms (bufor wejścia).
 - Blok (Shift) zmniejsza obrażenia o 70% (zaokrąglenie w górę: 10 -> 3) i spowalnia ruch o połowę. Kto trafi w blok, jest odbity i przez 0,38 s bezbronny, a blokujący może od razu kontrować.
-- Skok (strzałka w górę) jest unikiem: cios z ziemi nie sięga rywala w powietrzu.
+- Skok (strzałka w górę) jest unikiem: cios z ziemi nie sięga rywala w powietrzu. W powietrzu nie ma ataku, a po wylądowaniu przez 0,28 s nie można uderzyć ani znowu skoczyć; przeciwnik umie to wykorzystać.
 - Trafiony zawodnik jest odpychany o 46 px, więc trzeba znowu podejść.
 - Przeciwnik sam się zbliża, atakuje w zasięgu, blokuje, odskakuje i karze chybione ciosy. Jego zwykły cios ma widoczny zamach (odchylenie do tyłu), na który można zareagować blokiem albo skokiem; po odbitym ciosie gracza kontruje szybko. Trzy poziomy: łatwy (zamach 300 ms), średni (240 ms), trudny (180 ms).
-- Balans sprawdzony symulacją 200 rund na poziom: samo wciskanie spacji wygrywa ok. 97% rund na łatwym, 40% na średnim i 2% na trudnym; gra blokiem i kontrą wygrywa na każdym poziomie.
+- Balans sprawdzony symulacją 200 rund na poziom: samo wciskanie spacji wygrywa ok. 97% rund na łatwym, 48% na średnim i 10% na trudnym; skakanie z klikaniem spacji nie wygrywa żadnej rundy; dobrze wyczuty blok z kontrą wygrywa na każdym poziomie (decyzje D12 i D16).
 - Zdrowie 0 kończy walkę od razu (nokaut). Po 99 s wygrywa ten, kto ma więcej zdrowia, przy równym jest remis.
 - "Zagraj ponownie" resetuje pozycje, zdrowie, przerwy, zegar, bufory wejścia i efekty.
 
@@ -150,6 +150,8 @@ docs/                 analiza, projekt rundy, decyzje, macierz wymagań, obrona,
 | `v1.1-premium` | tryb lekcji, przygoda, autotest |
 | `v1.2-oddanie` | wersja oddana |
 
+Tagi są w historii Git w spakowanym repozytorium (ZIP z katalogiem `.git`). Na GitHub trafiła gałąź `main`.
+
 ## Źródła grafik i dźwięków
 
 **Grafiki**
@@ -180,4 +182,4 @@ docs/                 analiza, projekt rundy, decyzje, macierz wymagań, obrona,
 
 ## Użycie AI
 
-Regulamin projektu pozwala korzystać z AI przy projektowaniu i kodowaniu. Kod, testy i dokumentację przygotowałem z pomocą asystenta AI (Claude). Prototyp v0.1 powstał z promptu startowego prowadzącego (szczegóły: `docs/PROTOTYP.md`). Żadnych kluczy API ani haseł nie ma w repozytorium ani w kodzie strony.
+Regulamin projektu pozwala korzystać z AI przy projektowaniu i kodowaniu. Kod, testy i dokumentację przygotowałem z pomocą asystenta AI (Claude). Prototyp v0.1 powstał z promptu startowego prowadzącego; ten sam prompt z opisem rozmieszczenia ekranów sprawdziłem też w Google AI Studio Build (Gemini), szczegóły w `docs/PROTOTYP.md`. Żadnych kluczy API ani haseł nie ma w repozytorium ani w kodzie strony.

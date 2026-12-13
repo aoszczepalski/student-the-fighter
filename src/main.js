@@ -22,7 +22,7 @@ const RECZNY = parametry.get('krok') === 'manual';
 const SEED = parseInt(parametry.get('seed'), 10) || (RECZNY ? 1 : (Date.now() % 100000) + 1);
 const PARAM_POGODY = parametry.get('pogoda');
 
-/* ---------- płótno i skalowanie ---------- */
+/* == płótno i skalowanie == */
 const plotno = document.getElementById('gra');
 const c = plotno.getContext('2d');
 let dpr = 1;
@@ -40,7 +40,7 @@ function dopasuj() {
 window.addEventListener('resize', dopasuj);
 dopasuj();
 
-/* ---------- stan ---------- */
+/* == stan == */
 const wejscie = new Wejscie(window);
 const dzwieki = new Dzwieki();
 const efekty = new Efekty();
@@ -66,7 +66,7 @@ const ui = {
 const opcjePogody = () => OPCJE_POGODY.filter(o => FUNKCJE.pogodaApi || o.id !== 'api');
 const menuWidoczne = () => MENU.filter(m => (m.id !== 'lekcja' || FUNKCJE.lekcja) && (m.id !== 'przygoda' || FUNKCJE.przygoda));
 
-/* ---------- pogoda ---------- */
+/* == pogoda == */
 const pogoda = { wynik: null, trwa: false };
 async function odswiezPogode() {
   if (!FUNKCJE.pogodaApi) return;
@@ -88,7 +88,7 @@ function etykietaPogody() {
 }
 function pogodaOk() { return ui.trybPogody !== 'api' || !!(pogoda.wynik && pogoda.wynik.ok); }
 
-/* ---------- maszyna stanów ---------- */
+/* == maszyna stanów == */
 const maszyna = new MaszynaStanow((z, na) => {
   if (na === 'WYNIK') czasWyniku = 0;
   if (na === 'START') { ui.ekran = 'menu'; czasAnim = 0; }
@@ -111,7 +111,7 @@ function startRundy(kontynuujLekcje = false) {
 }
 const POSTACIE_VS = 'Student Ninja  vs  Sensei Sesja';
 
-/* ---------- krok logiki ---------- */
+/* == krok logiki == */
 function krok(dt) {
   czasAnim += dt;
   hud.blyskWrog = Math.max(0, (hud.blyskWrog || 0) - dt);
@@ -154,7 +154,7 @@ function obsluzZdarzenie(z) {
   }
 }
 
-/* ---------- tryb lekcji: pytanie ze zwoju ---------- */
+/* == tryb lekcji: pytanie ze zwoju == */
 async function otworzZwoj() {
   const z = lekcja.podnies();
   if (!z) return;
@@ -189,7 +189,7 @@ function zakonczPytanie() {
   }
 }
 
-/* ---------- klawiatura i mysz ---------- */
+/* == klawiatura i mysz == */
 wejscie.naKlawisz(e => {
   dzwieki.odblokuj();
   const k = e.key, kl = k.length === 1 ? k.toLowerCase() : k;
@@ -274,7 +274,7 @@ plotno.addEventListener('click', e => {
   for (const b of ui.przyciski) if (p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h) { dzwieki.klik(); akcja(b.akcja); return; }
 });
 
-/* ---------- rysowanie ---------- */
+/* == rysowanie == */
 function rysuj(alfa) {
   const wyg = wygladAreny();
   c.save();
@@ -324,7 +324,7 @@ function ekranWczytywania() {
   tekstKontur(c, 'Wczytywanie...', SZER / 2, WYS / 2, 48, '900', KOLOR.pergamin, KOLOR.noc, 10);
 }
 
-/* ---------- pętla ---------- */
+/* == pętla == */
 let akumulator = 0, poprz = performance.now();
 function klatka(t) {
   const dt = Math.min(0.1, (t - poprz) / 1000); poprz = t;
@@ -336,7 +336,7 @@ function klatka(t) {
   requestAnimationFrame(klatka);
 }
 
-/* ---------- start ---------- */
+/* == start == */
 async function start() {
   const [ludziki, json] = await Promise.all([
     wczytajLudziki(),
@@ -351,7 +351,7 @@ async function start() {
 start();
 requestAnimationFrame(klatka);
 
-/* ---------- hak testowy (odczyt stanu; krok tylko w trybie ?krok=manual) ---------- */
+/* == hak testowy (odczyt stanu; krok tylko w trybie ?krok=manual) == */
 window.__gra = Object.freeze({
   get stan() { return maszyna.stan; },
   get wczytano() { return wczytano; },

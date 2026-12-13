@@ -15,6 +15,7 @@ export function nowyZawodnik(x, nazwa) {
     poCiosie: 0,          // s animacji po zamachu (tylko wygląd)
     blok: false,
     ogluszenie: 0,
+    ladowanie: 0,         // s po wylądowaniu, w których nie ma ataku ani skoku
     odbicie: 0,           // s bezbronności po trafieniu w blok rywala
     ruch: 0,              // -1, 0, 1 (do animacji)
     mnoznikObrazen: 1,
@@ -74,9 +75,9 @@ export function rozdziel(a, b) {
   }
 }
 
-/** Próba rozpoczęcia ataku. Zwraca true, gdy zamach ruszył. */
+/** Próba rozpoczęcia ataku. Zwraca true, gdy zamach ruszył. Cios tylko z ziemi (w locie nie ma ataku). */
 export function sprobujAtak(p) {
-  if (p.przerwa > 0 || p.rozbieg > 0 || p.ogluszenie > 0 || p.odbicie > 0 || p.blok || p.hp <= 0) return false;
+  if (p.y > 0 || p.ladowanie > 0 || p.przerwa > 0 || p.rozbieg > 0 || p.ogluszenie > 0 || p.odbicie > 0 || p.blok || p.hp <= 0) return false;
   p.przerwa = WALKA.przerwaMs / 1000 + p.dodatkowaPrzerwa;
   p.rozbieg = p.czasZamachu;
   p.stat.ciosy++;
@@ -108,6 +109,7 @@ export function krokRuchu(p, ster, dt) {
   p.przerwa = Math.max(0, p.przerwa - dt);
   p.ogluszenie = Math.max(0, p.ogluszenie - dt);
   p.odbicie = Math.max(0, p.odbicie - dt);
+  p.ladowanie = Math.max(0, p.ladowanie - dt);
   p.poCiosie = Math.max(0, p.poCiosie - dt);
   p.blok = !!ster.blok && p.ogluszenie <= 0 && p.rozbieg <= 0;
   let kier = 0;
@@ -115,7 +117,7 @@ export function krokRuchu(p, ster, dt) {
   p.ruch = kier;
   const v = WALKA.predkosc * p.mnoznikPredkosci * (p.blok ? WALKA.blokSpowolnienie : 1);
   p.x += kier * v * dt;
-  if (ster.skok && p.y <= 0 && p.ogluszenie <= 0 && !p.blok) p.vy = WALKA.skok;
+  if (ster.skok && p.y <= 0 && p.ladowanie <= 0 && p.ogluszenie <= 0 && !p.blok) p.vy = WALKA.skok;
   grawitacja(p, dt);
   ograniczDoAreny(p);
 }
@@ -124,7 +126,7 @@ function grawitacja(p, dt) {
   if (p.y > 0 || p.vy > 0) {
     p.vy -= WALKA.grawitacja * dt;
     p.y += p.vy * dt;
-    if (p.y <= 0) { p.y = 0; p.vy = 0; }
+    if (p.y <= 0) { p.y = 0; p.vy = 0; p.ladowanie = WALKA.ladowanieMs / 1000; }
   }
 }
 

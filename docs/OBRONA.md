@@ -41,12 +41,12 @@ Warstwa nad nią, `pobierzPogode` (ten sam plik), łapie błędy sieci, kody HTT
 
 ## 3. Jak sprawdziłem, że to działa
 
-- **Testy jednostkowe** (`npm test`, 57 testów, plik `tests/spec/pogoda.spec.js`):
+- **Testy jednostkowe** (`npm test`, 64 testy, plik `tests/spec/pogoda.spec.js`):
   - "pogoda: każdy kod WMO 0-99 mapuje się poprawnie albo jest odrzucany" (pętla po 100 kodach),
   - "pogoda: prawdziwa zapisana odpowiedź Open-Meteo parsuje się" (prawdziwa odpowiedź z 13.12.2026 w `tests/fixtures`),
   - "pogoda: nieczytelne odpowiedzi (brak pola, null, string, pusty obiekt, tablica) są odrzucane" (14 złych przypadków),
   - "pobieranie: błąd sieci", "HTTP 500", "HTML zamiast JSON", "brak odpowiedzi kończy się po limicie czasu".
-- **Testy w przeglądarce** (`npx playwright test`, 20 testów): oba wyglądy areny na kontrolowanych odpowiedziach, zablokowane żądanie i ukończenie rundy samą klawiaturą, odpowiedź nieczytelna, brak odpowiedzi przez 6 s.
+- **Testy w przeglądarce** (`npx playwright test`, 21 testów): oba wyglądy areny na kontrolowanych odpowiedziach, zablokowane żądanie i ukończenie rundy samą klawiaturą, odpowiedź nieczytelna, brak odpowiedzi przez 6 s.
 - **Na żywo:** strona `testy.html` uruchamia te same testy w przeglądarce. Po każdej zmianie GitHub Actions puszcza wszystkie testy, publikuje stronę tylko przy zielonych testach i sprawdza żywą stronę z prawdziwym API.
 
 ## 4. Pytania, które mogą paść

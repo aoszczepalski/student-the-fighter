@@ -10,6 +10,7 @@
 | 5. Pogoda z API | zrobione, tag `v1.0-pogoda-api` | `tests/e2e/pogoda.spec.js` |
 | 6. Tryb lekcji i przygoda | zrobione, tag `v1.1-premium` | `tests/e2e/lekcja.spec.js`, `tests/e2e/przygoda.spec.js`, `testy.html` |
 | 7. Publikacja | zrobione: GitHub Pages przez GitHub Actions (testy, wdrożenie, test żywej strony) | `.github/workflows/ci.yml`, zakładka Actions |
-| 8. Dokumentacja i oddanie | zrobione: README, OBRONA, folder ODDANIE z ZIP | `docs/OBRONA.md` |
+| 8. Dokumentacja i oddanie | zrobione: README, OBRONA; paczka do oddania (ZIP, LINKI, OBRONA.pdf) poza repozytorium | `docs/OBRONA.md`, `docs/LINKI.md` |
+| Egzaminy niezależne | 2 przebiegi, poprawki po każdym | `docs/egzaminy/` |
 
 Tagi wersji są w historii Git w spakowanym repozytorium (ZIP z katalogiem `.git`).

@@ -125,4 +125,19 @@ export default function (t) {
     assert.ok(!sprobujAtak(a), 'odbity nie atakuje');
     const x0 = a.x; krokRuchu(a, { prawo: true }, 0.1); assert.rowne(a.x, x0, 'odbity nie chodzi');
   });
+
+  t('w locie nie ma ataku, a po wylądowaniu chwila bez ataku i bez skoku', () => {
+    const a = nowyZawodnik(400, 'gracz');
+    krokRuchu(a, { skok: true }, 1 / 120);
+    assert.ok(a.y > 0, 'postać powinna być w powietrzu');
+    assert.ok(!sprobujAtak(a), 'atak w powietrzu nie może ruszyć');
+    let k = 0;
+    while (a.y > 0 && k++ < 1000) krokRuchu(a, {}, 1 / 120);
+    assert.ok(a.ladowanie > 0, 'po wylądowaniu jest czas lądowania');
+    assert.ok(!sprobujAtak(a), 'zaraz po wylądowaniu nie ma ataku');
+    krokRuchu(a, { skok: true }, 1 / 120);
+    assert.rowne(a.y, 0, 'zaraz po wylądowaniu nie ma kolejnego skoku');
+    for (let i = 0; i < 60; i++) krokRuchu(a, {}, 1 / 120);
+    assert.ok(sprobujAtak(a), 'po czasie lądowania atak znowu działa');
+  });
 }
