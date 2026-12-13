@@ -15,10 +15,12 @@ export function nowyZawodnik(x, nazwa) {
     poCiosie: 0,          // s animacji po zamachu (tylko wygląd)
     blok: false,
     ogluszenie: 0,
+    odbicie: 0,           // s bezbronności po trafieniu w blok rywala
     ruch: 0,              // -1, 0, 1 (do animacji)
     mnoznikObrazen: 1,
     mnoznikPredkosci: 1,
     dodatkowaPrzerwa: 0,  // s, przeciwnik może mieć dłuższy cooldown
+    czasZamachu: WALKA.rozbiegMs / 1000, // s od wciśnięcia do trafienia (przeciwnik ma dłuższy, widoczny zamach)
     stat: { ciosy: 0, trafienia: 0, zablokowane: 0, otrzymane: 0, zablokowaneOtrzymane: 0 }
   };
 }
@@ -32,6 +34,11 @@ export function odstep(a, b) {
 export function wZasiegu(a, b) {
   const kierunek = Math.sign(b.x - a.x) || a.patrzy;
   return odstep(a, b) <= WALKA.zasieg && kierunek === a.patrzy;
+}
+
+/** Unik skokiem: cios z ziemi nie sięga rywala wysoko w powietrzu. */
+export function unikSkokiem(a, b) {
+  return b.y > WALKA.unikWysokosc && a.y <= WALKA.unikWysokosc / 2;
 }
 
 /** Obrażenia po bloku: redukcja w procentach, liczona na liczbach całkowitych, zaokrąglenie w górę. */
@@ -69,9 +76,9 @@ export function rozdziel(a, b) {
 
 /** Próba rozpoczęcia ataku. Zwraca true, gdy zamach ruszył. */
 export function sprobujAtak(p) {
-  if (p.przerwa > 0 || p.rozbieg > 0 || p.ogluszenie > 0 || p.blok || p.hp <= 0) return false;
+  if (p.przerwa > 0 || p.rozbieg > 0 || p.ogluszenie > 0 || p.odbicie > 0 || p.blok || p.hp <= 0) return false;
   p.przerwa = WALKA.przerwaMs / 1000 + p.dodatkowaPrzerwa;
-  p.rozbieg = WALKA.rozbiegMs / 1000;
+  p.rozbieg = p.czasZamachu;
   p.stat.ciosy++;
   return true;
 }
@@ -80,6 +87,7 @@ export function sprobujAtak(p) {
 export function rozstrzygnijCios(a, b, baza = WALKA.obrazenia) {
   if (a.hp <= 0 || b.hp <= 0) return { trafiony: false };
   if (!wZasiegu(a, b)) return { trafiony: false, pudlo: true };
+  if (unikSkokiem(a, b)) return { trafiony: false, unik: true };
   const blokuje = b.blok && Math.sign(a.x - b.x) === b.patrzy;
   const dmg = obliczObrazenia(baza * a.mnoznikObrazen, blokuje);
   b.hp = Math.max(0, b.hp - dmg);
@@ -90,6 +98,7 @@ export function rozstrzygnijCios(a, b, baza = WALKA.obrazenia) {
   b.x += kier * (blokuje ? WALKA.odrzut / 3 : WALKA.odrzut);
   ograniczDoAreny(b);
   if (!blokuje) { b.ogluszenie = WALKA.ogluszenieMs / 1000; b.rozbieg = 0; }
+  else { a.odbicie = WALKA.odbicieMs / 1000; b.przerwa = 0; }   // blok odbija atakującego, blokujący może od razu kontrować
   return { trafiony: true, zablokowany: blokuje, dmg, x: b.x, y: b.y, ko: b.hp <= 0 };
 }
 
@@ -98,10 +107,11 @@ export function krokRuchu(p, ster, dt) {
   if (p.hp <= 0) { p.blok = false; p.ruch = 0; grawitacja(p, dt); return; }
   p.przerwa = Math.max(0, p.przerwa - dt);
   p.ogluszenie = Math.max(0, p.ogluszenie - dt);
+  p.odbicie = Math.max(0, p.odbicie - dt);
   p.poCiosie = Math.max(0, p.poCiosie - dt);
   p.blok = !!ster.blok && p.ogluszenie <= 0 && p.rozbieg <= 0;
   let kier = 0;
-  if (p.ogluszenie <= 0) kier = (ster.prawo ? 1 : 0) - (ster.lewo ? 1 : 0);
+  if (p.ogluszenie <= 0 && p.odbicie <= 0) kier = (ster.prawo ? 1 : 0) - (ster.lewo ? 1 : 0);
   p.ruch = kier;
   const v = WALKA.predkosc * p.mnoznikPredkosci * (p.blok ? WALKA.blokSpowolnienie : 1);
   p.x += kier * v * dt;

@@ -12,6 +12,8 @@ export async function otworz(page, parametry = '', { pogoda = 'mocks/pogodnie.js
   page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') bledy.push(m.type() + ': ' + m.text()); });
   await page.goto('/?krok=manual&seed=1' + parametry);
   await page.waitForFunction(() => window.__gra && window.__gra.wczytano);
+  await expect(page.locator('#plik')).toBeHidden();
+  await expect(page.locator('#gra')).toBeVisible();
   await page.locator('#gra').focus();
   return bledy;
 }

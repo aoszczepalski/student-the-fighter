@@ -1,4 +1,4 @@
-/* Tryb lekcji: co 15 s walki (albo po serii trafień) na arenie pojawia się Zwój z zadaniem.
+/* Tryb lekcji: pierwszy zwój po 5 s, kolejne co 15 s walki (albo po serii 3 trafień) na arenie pojawia się Zwój z zadaniem.
    Każde zadanie pada w rundzie najwyżej raz, kolejność losowa (z ziarnem). Bez rysowania. */
 import { LEKCJA, ARENA, WALKA } from './config.js';
 import { utworzRng } from './rng.js';
@@ -18,10 +18,16 @@ export class Lekcja {
       const j = Math.floor(this.rng() * (i + 1));
       [this.kolejka[i], this.kolejka[j]] = [this.kolejka[j], this.kolejka[i]];
     }
-    this.doZwoju = LEKCJA.zwojCoS;
-    this.zwoj = null;            // {x} gdy leży na arenie
     this.wyniki = [];            // [{id, poprawna, odpowiedz, klucz}]
+    this.nowaRunda();
+  }
+
+  /** Kolejna runda tej samej lekcji: lista wyników i kolejka zadań zostają, zegar zwoju od nowa. */
+  nowaRunda() {
+    this.doZwoju = LEKCJA.pierwszyZwojS;
+    this.zwoj = null;            // {x} gdy leży na arenie
     this.biezace = null;
+    this.rundy = (this.rundy || 0) + 1;
   }
 
   /** Krok czasu walki. combo = liczba trafień z rzędu gracza. Zwraca 'zwoj', gdy właśnie się pojawił. */
@@ -69,7 +75,7 @@ export class Lekcja {
   /** Tekst do schowka na omówienie po lekcji. */
   tekstDoSchowka() {
     const p = this.podsumowanie();
-    const linie = ['Student The Fighter - tryb lekcji', 'Zadania dobrze za pierwszym razem: ' + (p.dobrze.length ? p.dobrze.join(', ') : 'brak')];
+    const linie = ['Student The Fighter - tryb lekcji (rundy: ' + this.rundy + ', zadania: ' + this.wyniki.length + ')', 'Zadania dobrze za pierwszym razem: ' + (p.dobrze.length ? p.dobrze.join(', ') : 'brak')];
     linie.push('Zadania do omówienia (źle): ' + (p.zle.length ? p.zle.join(', ') : 'brak'));
     for (const w of this.wyniki.filter(x => !x.poprawna)) linie.push('  zadanie ' + w.id + ': poprawna odpowiedź ' + w.klucz);
     return linie.join('\n');

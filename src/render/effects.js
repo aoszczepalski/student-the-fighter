@@ -12,6 +12,7 @@ export class Efekty {
     this.wstrzas = 0;
     this.hitStop = 0;
     this.konfetti = [];
+    this.pociski = [];
   }
 
   trafienie(x, y, dmg, zablokowany, kolor) {
@@ -25,6 +26,9 @@ export class Efekty {
     this.hitStop = 0.06;
   }
 
+  /** Pocisk super ciosu: wirujący shuriken lecący od gracza do rywala. */
+  shuriken(x0, y0, x1, y1) { this.pociski.push({ x0, y0, x1, y1, t: 0, max: 0.28 }); }
+
   liczba(x, y, tekst, zablokowany = false) { this.liczby.push({ x, y, t: 0, tekst, zablokowany }); }
 
   pokazNapis(tekst, czas = 1.0, podtytul = '') { this.napis = { tekst, podtytul, t: 0, max: czas }; }
@@ -37,6 +41,8 @@ export class Efekty {
   krok(dt) {
     for (const p of this.czastki) { p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 900 * dt; }
     this.czastki = this.czastki.filter(p => p.t < p.max);
+    for (const p of this.pociski) p.t += dt;
+    this.pociski = this.pociski.filter(p => p.t < p.max + 0.15);
     for (const l of this.liczby) l.t += dt;
     this.liczby = this.liczby.filter(l => l.t < 0.9);
     if (this.napis) { this.napis.t += dt; if (this.napis.t > this.napis.max) this.napis = null; }
@@ -66,6 +72,16 @@ export class Efekty {
       tekstKontur(c, l.tekst, l.x, l.y - l.t * 70, Math.round((l.zablokowany ? 26 : 38) * s), '900', l.zablokowany ? KOLOR.pergamin : '#FFFFFF', KOLOR.noc, 7);
     }
     c.globalAlpha = 1;
+    for (const p of this.pociski) {
+      const t = Math.min(1, p.t / p.max), x = p.x0 + (p.x1 - p.x0) * t, y = p.y0 + (p.y1 - p.y0) * t - Math.sin(t * Math.PI) * 40;
+      c.save(); c.translate(x, y); c.rotate(p.t * 30);
+      c.fillStyle = '#D8DEE9'; c.strokeStyle = KOLOR.noc; c.lineWidth = 3;
+      c.beginPath();
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, r = i % 2 ? 9 : 26; i ? c.lineTo(Math.cos(a) * r, Math.sin(a) * r) : c.moveTo(r, 0); }
+      c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = KOLOR.noc; c.beginPath(); c.arc(0, 0, 4, 0, 7); c.fill();
+      c.restore();
+    }
     for (const k of this.konfetti) {
       c.save(); c.translate(k.x, k.y); c.rotate(k.kat); c.fillStyle = k.kolor; c.fillRect(-k.w / 2, -3, k.w, 6); c.restore();
     }

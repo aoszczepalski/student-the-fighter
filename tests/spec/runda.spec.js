@@ -87,4 +87,18 @@ export default function (t) {
     assert.rowne(r.gracz.stat.ciosy, 0);
     assert.rowne(r.gracz.x, WALKA.startGracz);
   });
+
+  t('balans: bezmyślne wciskanie spacji wygrywa z łatwym, ale przegrywa z trudnym', () => {
+    const wygrane = (poziom) => { let n = 0; for (let s = 1; s <= 40; s++) { const r = new Runda({ poziom, seed: s }); graj(r); if (r.wynik === 'wygrana') n++; } return n; };
+    assert.ok(wygrane('latwy') >= 32, 'łatwy powinien dać się pokonać prostą grą');
+    assert.ok(wygrane('trudny') <= 8, 'trudnego nie da się pokonać samym spamem');
+  });
+
+  t('balans: zamach przeciwnika jest dłuższy niż gracza (czas na blok albo skok)', () => {
+    for (const poziom of ['latwy', 'sredni', 'trudny']) {
+      const r = new Runda({ poziom, seed: 1 });
+      assert.ok(r.wrog.czasZamachu > r.gracz.czasZamachu, poziom);
+      assert.ok(r.wrog.czasZamachu >= 0.15, poziom + ': zamach musi być widoczny');
+    }
+  });
 }

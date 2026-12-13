@@ -8,16 +8,25 @@ import { przygotujZadania, czyPoprawna } from '../../src/questions.js';
 export default function (t, zasoby) {
   const wczytaj = async () => przygotujZadania(await zasoby.wczytajJSON('assets/questions.json'));
 
-  t('lekcja: zwój pojawia się po 15 s walki', async () => {
+  t('lekcja: pierwszy zwój po 5 s, kolejny 15 s po odpowiedzi', async () => {
     const l = new Lekcja({ zadania: await wczytaj(), seed: 1 });
-    let t = 0, pojawil = null;
-    while (t < 20 && !pojawil) { if (l.krok(0.1, 0, 300) === 'zwoj') pojawil = t; t += 0.1; }
-    assert.ok(pojawil !== null);
-    assert.wZakresie(pojawil, LEKCJA.zwojCoS - 0.2, LEKCJA.zwojCoS + 0.01);
+    const czekaj = () => { let t = 0; while (t < 30) { if (l.krok(0.05, 0, 300) === 'zwoj') return t; t += 0.05; } return null; };
+    assert.wZakresie(czekaj(), LEKCJA.pierwszyZwojS - 0.1, LEKCJA.pierwszyZwojS + 0.01);
     assert.ok(Math.abs(l.zwoj.x - 300) >= 150, 'zwój nie pojawia się pod nogami gracza');
+    const z = l.podnies(); l.zapisz(true, z.poprawna);
+    assert.wZakresie(czekaj(), LEKCJA.zwojCoS - 0.1, LEKCJA.zwojCoS + 0.01);
   });
 
-  t('lekcja: seria 5 trafień przywołuje zwój od razu', async () => {
+  t('lekcja: kolejna runda tej samej lekcji zachowuje listę i nie powtarza zadań', async () => {
+    const l = new Lekcja({ zadania: await wczytaj(), seed: 3 });
+    l.zwoj = { x: 1 }; const a = l.podnies(); l.zapisz(false, 'X');
+    l.nowaRunda();
+    assert.rowne(l.wyniki.length, 1); assert.rowne(l.rundy, 2); assert.rowne(l.zwoj, null);
+    l.zwoj = { x: 1 }; const b = l.podnies();
+    assert.ok(a.id !== b.id);
+  });
+
+  t('lekcja: seria 3 trafień przywołuje zwój od razu', async () => {
     const l = new Lekcja({ zadania: await wczytaj(), seed: 1 });
     assert.rowne(l.krok(0.1, LEKCJA.comboDoZwoju, 300), 'zwoj');
   });

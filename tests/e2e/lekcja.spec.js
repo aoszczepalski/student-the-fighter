@@ -43,7 +43,7 @@ test('tryb lekcji: zwój, dobra odpowiedź = super cios i +10 HP, zła = wzmocni
   for (let i = 0; i < menu.indexOf('lekcja'); i++) await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
   expect(await page.evaluate(() => window.__gra.ekranMenu)).toBe('lekcja');
-  await page.screenshot({ path: 'docs/zrzuty/08-lekcja-wybor.png' });
+  await page.screenshot({ path: (process.env.ZRZUTY || 'test-results/zrzuty') + '/08-lekcja-wybor.png' });
   await page.keyboard.press('Enter');
   expect(await stan(page)).toBe('RUNDA');
   expect(await page.evaluate(() => window.__gra.tryb)).toBe('lekcja');
@@ -52,12 +52,12 @@ test('tryb lekcji: zwój, dobra odpowiedź = super cios i +10 HP, zła = wzmocni
   // 1. dobra odpowiedź
   await podejdzDoZwoju(page);
   await krok(page, 60);
-  await page.screenshot({ path: 'docs/zrzuty/09-lekcja-zadanie.png' });
+  await page.screenshot({ path: (process.env.ZRZUTY || 'test-results/zrzuty') + '/09-lekcja-zadanie.png' });
   let l = await lekcja(page);
   const przed = await runda(page);
   for (const k of klawisze(l.biezace, true)) await page.keyboard.press(k);
   expect((await page.evaluate(() => window.__gra.panel)).wynik).toBe('dobrze');
-  await krok(page, 140);
+  for (let i = 0; i < 60 && (await stan(page)) !== 'RUNDA'; i++) await krok(page, 3);
   expect(await stan(page)).toBe('RUNDA');
   const po = await runda(page);
   expect(po.wrog.hp).toBe(Math.max(0, przed.wrog.hp - 25));
@@ -71,7 +71,7 @@ test('tryb lekcji: zwój, dobra odpowiedź = super cios i +10 HP, zła = wzmocni
   for (const k of klawisze(l.biezace, false)) await page.keyboard.press(k);
   expect((await page.evaluate(() => window.__gra.panel)).wynik).toBe('zle');
   await krok(page, 30);
-  await page.screenshot({ path: 'docs/zrzuty/10-lekcja-zla-odpowiedz.png' });
+  await page.screenshot({ path: (process.env.ZRZUTY || 'test-results/zrzuty') + '/10-lekcja-zla-odpowiedz.png' });
   await krok(page, 300);
   expect(await stan(page)).toBe('PYTANIE');
   await krok(page, 40);
@@ -82,7 +82,7 @@ test('tryb lekcji: zwój, dobra odpowiedź = super cios i +10 HP, zła = wzmocni
   for (let i = 0; i < 80 && (await runda(page)).faza !== 'koniec'; i++) await krok(page, 300);
   await krok(page, 160);
   expect(await stan(page)).toBe('WYNIK');
-  await page.screenshot({ path: 'docs/zrzuty/11-lekcja-wynik.png' });
+  await page.screenshot({ path: (process.env.ZRZUTY || 'test-results/zrzuty') + '/11-lekcja-wynik.png' });
   await page.keyboard.press('k');
   const lista = await page.evaluate(() => window.__ostatniaLista);
   l = await lekcja(page);

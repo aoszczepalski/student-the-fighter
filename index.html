@@ -29,6 +29,10 @@
   <a href="https://github.com/aoszczepalski/student-the-fighter" target="_blank" rel="noopener">Kod na GitHubie</a>
   <span>matninja.pl</span>
 </div>
+<div id="plik" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#1A2238;color:#FDF6E3;font:700 20px Nunito,system-ui,sans-serif;text-align:center;padding:30px;line-height:1.5">
+  <div>Gra korzysta z modułów JavaScript i nie działa po otwarciu pliku z dysku.<br>Uruchom ją przez serwer: w folderze gry wpisz <b>npm start</b> i otwórz <b>http://localhost:8080</b>,<br>albo otwórz wersję online: <a style="color:#F1C40F" href="https://aoszczepalski.github.io/student-the-fighter/">aoszczepalski.github.io/student-the-fighter</a></div>
+</div>
+<script>if (location.protocol === 'file:') document.getElementById('plik').style.display = 'flex';</script>
 <script type="module" src="src/main.js"></script>
 </body>
 </html>

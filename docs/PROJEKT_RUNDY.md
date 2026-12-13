@@ -8,7 +8,7 @@
 ## Zasady wygranej
 - Każdy zawodnik ma 100 HP.
 - Cios zadaje 10 obrażeń, trafia, gdy odległość krawędzi postaci jest nie większa niż 110 px i atakujący patrzy na rywala.
-- Między ciosami obowiązuje przerwa 450 ms. Blok (Shift) zmniejsza obrażenia o 70% i spowalnia ruch o połowę.
+- Między ciosami obowiązuje przerwa 450 ms. Blok (Shift) zmniejsza obrażenia o 70% i spowalnia ruch o połowę, a atakujący, który trafi w blok, jest na chwilę odbity (szansa na kontrę). Skok jest unikiem ciosu z ziemi.
 - Wygrywa ten, kto pierwszy zbije zdrowie rywala do zera (nokaut). Po 99 s wygrywa ten, kto ma więcej zdrowia, przy równym jest remis.
 
 ## Sterowanie
@@ -20,6 +20,7 @@
 | Shift (trzymany) | blok |
 | Enter | start, zagraj ponownie, otwarcie zwoju w trybie lekcji |
 | Esc | pauza / wznowienie, z wyniku do menu |
+| Q (w pauzie) | wyjście do menu |
 | M | dźwięk wł./wył. |
 | P (na ekranie startowym) | tryb projektora (większe napisy) |
 

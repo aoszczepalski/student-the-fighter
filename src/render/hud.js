@@ -29,7 +29,7 @@ export class Hud {
     this.pokazWrog = k(this.pokazWrog, runda.wrog.hp);
   }
 
-  rysuj(c, runda, etykietaPogody, pogodaOk, skala = 1, lekcja = null) {
+  rysuj(c, runda, etykietaPogody, pogodaOk, skala = 1, lekcja = null, wyciszone = false) {
     const [wg, ww] = wzory(c);
     this._pasek(c, 40, 30, 480, runda.gracz.hp, this.pokazGracz, wg, POSTACIE.gracz.nazwa, false, skala);
     this._pasek(c, SZER - 520, 30, 480, runda.wrog.hp, this.pokazWrog, ww, POSTACIE.wrog.nazwa, true, skala);
@@ -42,16 +42,19 @@ export class Hud {
     tekstKontur(c, String(sek), cx, cy + 2, 46, '900', sek <= 10 ? KOLOR.zloto : KOLOR.pergamin, null, 0);
 
     // etykieta pogody (miasto + warunek)
-    c.font = '800 ' + Math.round(20 * skala) + 'px Nunito, sans-serif';
+    let rozm = Math.round(20 * skala);
+    c.font = '800 ' + rozm + 'px Nunito, sans-serif';
+    while (c.measureText(etykietaPogody).width > 690 && rozm > 12) { rozm--; c.font = '800 ' + rozm + 'px Nunito, sans-serif'; }
     const w = Math.min(760, c.measureText(etykietaPogody).width + 70);
     rr(c, cx - w / 2, 112, w, 38 * skala, 19 * skala);
     c.fillStyle = pogodaOk ? 'rgba(26,34,56,0.82)' : 'rgba(253,246,227,0.92)'; c.fill();
     c.lineWidth = 2; c.strokeStyle = pogodaOk ? KOLOR.pergamin : KOLOR.granat; c.stroke();
     ikonaPogody(c, cx - w / 2 + 24, 112 + 19 * skala, etykietaPogody, pogodaOk);
-    tekst(c, etykietaPogody, cx + 14, 112 + 19 * skala + 1, Math.round(20 * skala), '800', pogodaOk ? KOLOR.pergamin : KOLOR.granat);
+    tekst(c, etykietaPogody, cx + 14, 112 + 19 * skala + 1, rozm, '800', pogodaOk ? KOLOR.pergamin : KOLOR.granat);
 
     if (lekcja) this._lekcja(c, lekcja, skala);
-    tekst(c, 'Esc pauza   M dźwięk', SZER - 24, WYS - 18, Math.round(16 * skala), '700', 'rgba(253,246,227,0.85)', 'right');
+    tekst(c, 'Esc pauza   M dźwięk: ' + (wyciszone ? 'wył.' : 'wł.'), SZER - 24, WYS - 18, Math.round(16 * skala), '700', 'rgba(253,246,227,0.9)', 'right');
+    if (wyciszone) ikonaWyciszenia(c, SZER - 40, WYS - 52);
   }
 
   _pasek(c, x, y, w, hp, pokaz, wzor, nazwa, prawy, skala) {
@@ -84,6 +87,16 @@ export class Hud {
     tekst(c, t, SZER / 2, y + 17 * skala + 1, Math.round(19 * skala), '800', l.zwojNaArenie ? KOLOR.noc : KOLOR.pergamin);
     if (l.wzmocnienie > 0) tekstKontur(c, 'SESJA WZMOCNIONA ' + Math.ceil(l.wzmocnienie) + ' s', SZER - 280, 176 + 17, Math.round(20 * skala), '900', '#E2CCFF', KOLOR.noc, 6);
   }
+}
+
+/** Głośnik przekreślony: dźwięk wyłączony. */
+export function ikonaWyciszenia(c, x, y) {
+  c.save(); c.translate(x, y);
+  c.fillStyle = KOLOR.pergamin;
+  c.beginPath(); c.moveTo(-14, -6); c.lineTo(-6, -6); c.lineTo(4, -15); c.lineTo(4, 15); c.lineTo(-6, 6); c.lineTo(-14, 6); c.closePath(); c.fill();
+  c.strokeStyle = KOLOR.pergamin; c.lineWidth = 3; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(9, -8); c.lineTo(19, 8); c.moveTo(19, -8); c.lineTo(9, 8); c.stroke();
+  c.restore();
 }
 
 /** Mała ikona pogody: słońce, chmura z kroplami albo wykrzyknik (brak danych). */

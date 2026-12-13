@@ -101,10 +101,11 @@ function rysujWyborLekcji(c, ui, obrazy) {
   const x = SZER / 2 - 330, y = 196, w = 660, h = 470;
   rr(c, x, y, w, h, 22); c.fillStyle = KOLOR.pergamin; c.fill(); c.lineWidth = 6; c.strokeStyle = KOLOR.granat; c.stroke();
   tekst(c, 'Tryb lekcji: wybierz działy', x + 30, y + 36, Math.round(28 * ui.skala), '900', KOLOR.granat, 'left');
-  tekst(c, 'Co 15 s walki pojawia się zwój z zadaniem. Dobra odpowiedź = super cios.', x + 30, y + 72, Math.round(17 * ui.skala), '700', KOLOR.granat, 'left');
+  tekst(c, 'Zwój z zadaniem: po 5 s, potem co 15 s.', x + 30, y + 66, Math.round(17 * ui.skala), '700', KOLOR.granat, 'left');
+  tekst(c, 'Dobra odpowiedź = super cios shurikenem.', x + 30, y + 88, Math.round(17 * ui.skala), '700', KOLOR.granat, 'left');
   rysujObraz(c, obrazy.mysli, x + w - 70, y + 150, 120, 1);
   [1, 2, 3, 4].forEach((s, i) => {
-    const by = y + 100 + i * 62, wl = ui.swiaty[s];
+    const by = y + 106 + i * 62, wl = ui.swiaty[s];
     rr(c, x + 30, by, 500, 50, 12); c.fillStyle = wl ? KOLOR.granat : '#EFE5CC'; c.fill();
     c.lineWidth = 3; c.strokeStyle = KOLOR.granat; c.stroke();
     rr(c, x + 44, by + 11, 28, 28, 6); c.fillStyle = wl ? KOLOR.zloto : '#FFFFFF'; c.fill(); c.strokeStyle = KOLOR.noc; c.lineWidth = 2; c.stroke();

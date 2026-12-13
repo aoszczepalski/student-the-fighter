@@ -63,11 +63,11 @@ export function rysujGracza(c, obrazy, p, x, czas, wynik, blysk) {
   let sx = 1, sy = 1, obrot = 0, dx = 0;
   if (poza === 'postawa') { const o = Math.sin(czas * 3.2) * 0.018; sy = 1 + o; sx = 1 - o; }
   if (poza === 'bieg') { y -= Math.abs(Math.sin(czas * 14)) * 10; }
-  if (poza === 'cios') { const t = p.rozbieg > 0 ? 1 - p.rozbieg / (WALKA.rozbiegMs / 1000) : 1 - p.poCiosie / 0.16; dx = p.patrzy * 26 * Math.sin(clamp(t, 0, 1) * Math.PI); }
+  if (poza === 'cios') { const t = p.rozbieg > 0 ? 1 - p.rozbieg / p.czasZamachu : 1 - p.poCiosie / 0.16; dx = p.patrzy * 26 * Math.sin(clamp(t, 0, 1) * Math.PI); }
   if (poza === 'au') { dx = Math.sin(czas * 70) * 5; }
   if (poza === 'radosc') { y -= Math.abs(Math.sin(czas * 5)) * 40; }
   if (poza === 'fikolek') { obrot = p.patrzy * -0.35; y += 30; }
-  cien(c, x, p.y, 70);
+  if (p.y > 0) cien(c, x, p.y, 70);   // na ziemi rysunek ma własny cień
   const kierunekPatrzenia = poza === 'bieg' ? (p.ruch || p.patrzy) : p.patrzy;
   rysujSprite(c, im, x + dx, y, WYS_GRACZA, def.kierunek, kierunekPatrzenia, { sx, sy, obrot, blysk });
   if (im && im.width && poza !== 'fikolek') {
@@ -87,9 +87,13 @@ export function rysujWroga(c, obrazy, w, x, czas, wynik, blysk, wzmocnienie) {
   if (ko) { obrot = w.patrzy * -1.25; y += 20; }
   else if (wynik === 'przegrana') { y -= Math.abs(Math.sin(czas * 5)) * 30; }
   else if (w.ogluszenie > 0) { dx = Math.sin(czas * 70) * 6; obrot = -w.patrzy * 0.12; }
-  else if (w.rozbieg > 0 || w.poCiosie > 0) {
-    const t = w.rozbieg > 0 ? 1 - w.rozbieg / (WALKA.rozbiegMs / 1000) : 1 - w.poCiosie / 0.16;
-    obrot = w.patrzy * 0.22 * Math.sin(clamp(t, 0, 1) * Math.PI); dx = w.patrzy * 24 * Math.sin(clamp(t, 0, 1) * Math.PI);
+  else if (w.rozbieg > 0) {
+    // wyraźny zamach: odchylenie do tyłu (zapowiedź ciosu, czas na blok albo skok)
+    const t = clamp(1 - w.rozbieg / w.czasZamachu, 0, 1);
+    obrot = -w.patrzy * 0.28 * Math.sin(t * Math.PI / 2); dx = -w.patrzy * 14 * t;
+  } else if (w.poCiosie > 0) {
+    const t = clamp(1 - w.poCiosie / 0.16, 0, 1);
+    obrot = w.patrzy * 0.3 * Math.sin(t * Math.PI); dx = w.patrzy * 30 * Math.sin(t * Math.PI);
   } else if (w.blok) { obrot = -w.patrzy * 0.1; }
   else if (w.ruch !== 0) { y -= Math.abs(Math.sin(czas * 10)) * 8; }
   else { const o = Math.sin(czas * 2.6) * 0.015; sy = 1 + o; sx = 1 - o; }
@@ -116,7 +120,7 @@ function tarcza(c, x, y, patrzy, czas) {
 /** Łuk ciosu przed atakującym (widać zasięg). */
 export function rysujLukCiosu(c, a, x, kolor) {
   if (a.rozbieg <= 0 && a.poCiosie <= 0) return;
-  const t = a.rozbieg > 0 ? 1 - a.rozbieg / (WALKA.rozbiegMs / 1000) : 1;
+  const t = a.rozbieg > 0 ? 1 - a.rozbieg / a.czasZamachu : 1;
   const alfa = a.rozbieg > 0 ? 0.35 + 0.5 * t : a.poCiosie / 0.16;
   const cx = x + a.patrzy * (WALKA.szerokosc / 2 + 30), cy = ARENA.ziemia - a.y - 120;
   c.save(); c.globalAlpha = clamp(alfa, 0, 1);

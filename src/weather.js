@@ -56,7 +56,7 @@ export function parsujPogode(dane) {
 /** Adres prawdziwego API dla miasta z konfiguracji. */
 export function adresApi(cfg = POGODA) {
   return 'https://api.open-meteo.com/v1/forecast?latitude=' + cfg.szerokosc + '&longitude=' + cfg.dlugosc +
-    '&current=weather_code,precipitation,is_day&timezone=Europe%2FWarsaw';
+    '&current=weather_code,precipitation&timezone=Europe%2FWarsaw';
 }
 
 /** Parametr ?pogoda= -> adres kontrolowanej odpowiedzi (albo null, gdy brak parametru). */
@@ -92,6 +92,6 @@ export async function pobierzPogode({ url = adresApi(), fetchImpl = globalThis.f
 /** Tekst etykiety na arenie, np. "Warszawa: deszcz (kod 61)". */
 export function tekstEtykiety(p) {
   if (!p) return POGODA.miasto + ': ładowanie pogody...';
-  if (!p.ok) return POGODA.miasto + ': ' + POGODA.komunikatBledu;
+  if (!p.ok) return POGODA.komunikatBledu;
   return (p.miasto || POGODA.miasto) + ': ' + p.etykieta + ' (kod ' + p.kod + ')';
 }

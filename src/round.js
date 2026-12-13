@@ -20,6 +20,7 @@ export class Runda {
     this.wrog = nowyZawodnik(WALKA.startWrog, 'wrog');
     this.wrog.dodatkowaPrzerwa = (AI_POZIOMY[this.poziom].przerwaDodMs) / 1000;
     this.wrog.mnoznikPredkosci = AI_POZIOMY[this.poziom].predkosc;
+    this.wrog.czasZamachu = AI_POZIOMY[this.poziom].zamachMs / 1000;
     ustawPatrzenie(this.gracz, this.wrog);
     this.ai = new Przeciwnik(this.poziom, this.rng);
     this.czas = WALKA.czasRundyS;
@@ -84,7 +85,9 @@ export class Runda {
     // 2. ataki (z buforem wejścia gracza)
     if (this.buforAtaku > 0 && sprobujAtak(g)) { this.buforAtaku = 0; zdarzenia.push({ typ: 'zamach', kto: 'gracz' }); }
     this.buforAtaku = Math.max(0, this.buforAtaku - dt);
-    if (sterAI.atak && sprobujAtak(w)) zdarzenia.push({ typ: 'zamach', kto: 'wrog' });
+    // kontra po odbitym ciosie gracza jest szybka, zwykły atak przeciwnika ma długi, widoczny zamach
+    w.czasZamachu = sterAI.kontra ? WALKA.rozbiegMs / 1000 : cfg.zamachMs / 1000;
+    if (sterAI.atak && sprobujAtak(w)) zdarzenia.push({ typ: 'zamach', kto: 'wrog', kontra: !!sterAI.kontra });
 
     // 3. rozstrzygnięcie zamachów, które właśnie się skończyły
     for (const [a, b, kto] of [[g, w, 'gracz'], [w, g, 'wrog']]) {

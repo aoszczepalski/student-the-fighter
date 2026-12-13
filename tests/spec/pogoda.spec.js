@@ -62,7 +62,7 @@ export default function (t, zasoby) {
   t('pobieranie: HTTP 500 daje komunikat i arenę domyślną', async () => {
     const p = await pobierzPogode({ url: 'x', fetchImpl: () => odpowiedz(500, 'Internal Server Error') });
     assert.ok(!p.ok); assert.rowne(p.powod, 'http'); assert.rowne(p.komunikat, POGODA.komunikatBledu); assert.rowne(p.wyglad, 'pogodnie');
-    assert.rowne(tekstEtykiety(p), 'Warszawa: Nie udało się pobrać pogody. Gramy na arenie domyślnej.');
+    assert.rowne(tekstEtykiety(p), 'Nie udało się pobrać pogody. Gramy na arenie domyślnej.');
   });
 
   t('pobieranie: błąd sieci (zablokowane żądanie) daje komunikat i arenę domyślną', async () => {
@@ -85,7 +85,7 @@ export default function (t, zasoby) {
   t('pobieranie: adres API bez klucza, z miastem z konfiguracji', () => {
     const u = adresApi();
     assert.ok(u.startsWith('https://api.open-meteo.com/v1/forecast?'));
-    assert.ok(u.includes('latitude=52.23') && u.includes('longitude=21.01') && u.includes('current=weather_code,precipitation'));
+    assert.ok(u.includes('latitude=52.23') && u.includes('longitude=21.01') && u.includes('current=weather_code,precipitation&'));
     assert.ok(!/key|token|apikey/i.test(u));
     assert.ok(znanyKod(0) && !znanyKod(4));
   });

@@ -22,6 +22,8 @@ export const WALKA = {
   wysokosc: 210,
   odrzut: 46,             // px odepchnięcia po trafieniu (wypycha z zasięgu, trzeba znów podejść)
   ogluszenieMs: 170,      // po trafieniu bez bloku
+  odbicieMs: 380,         // atakujący, który trafi w blok, jest odbity i chwilę bezbronny (kontra dla blokującego)
+  unikWysokosc: 70,       // cios z ziemi nie trafia rywala, który jest w powietrzu wyżej niż 70 px (skok = unik)
   czasRundyS: 99,
   introS: 0.9,            // napis "WALKA!" przed startem
   buforAtakuS: 0.15,      // wciśnięcie spacji pamiętane przez 150 ms
@@ -34,9 +36,9 @@ export const KROK_S = 1 / 120;
 
 /** Poziomy przeciwnika. przerwaDodMs wydłuża jego cooldown, reakcjaMs to czas między decyzjami. */
 export const AI_POZIOMY = {
-  latwy:  { nazwa: 'łatwy',  reakcjaMs: 520, blokSzansa: 0.15, atakSzansa: 0.45, predkosc: 0.62, przerwaDodMs: 520, cofanieSzansa: 0.05 },
-  sredni: { nazwa: 'średni', reakcjaMs: 330, blokSzansa: 0.30, atakSzansa: 0.70, predkosc: 0.85, przerwaDodMs: 230, cofanieSzansa: 0.10 },
-  trudny: { nazwa: 'trudny', reakcjaMs: 190, blokSzansa: 0.50, atakSzansa: 0.90, predkosc: 1.00, przerwaDodMs: 70,  cofanieSzansa: 0.14 }
+  latwy:  { nazwa: 'łatwy',  reakcjaMs: 480, blokSzansa: 0.42, atakSzansa: 0.50, predkosc: 0.65, przerwaDodMs: 450, cofanieSzansa: 0.08, karanie: 0.30, skokSzansa: 0.00, zamachMs: 300 },
+  sredni: { nazwa: 'średni', reakcjaMs: 300, blokSzansa: 0.62, atakSzansa: 0.70, predkosc: 0.85, przerwaDodMs: 200, cofanieSzansa: 0.14, karanie: 0.65, skokSzansa: 0.04, zamachMs: 240 },
+  trudny: { nazwa: 'trudny', reakcjaMs: 170, blokSzansa: 0.76, atakSzansa: 0.90, predkosc: 1.00, przerwaDodMs: 60,  cofanieSzansa: 0.18, karanie: 0.95, skokSzansa: 0.08, zamachMs: 180 }
 };
 
 export const POGODA = {
@@ -49,8 +51,9 @@ export const POGODA = {
 };
 
 export const LEKCJA = {
+  pierwszyZwojS: 5,       // pierwszy zwój szybko, żeby każda runda miała zadania
   zwojCoS: 15,
-  comboDoZwoju: 5,        // tyle trafień z rzędu przywołuje zwój od razu
+  comboDoZwoju: 3,        // tyle trafień z rzędu przywołuje zwój od razu
   superCios: 25,
   leczenie: 10,
   wzmocnienieS: 5,
@@ -69,7 +72,7 @@ export const KOLOR = {
   zloto: '#F1C40F',
   noc: '#1A2238',
   hpGracz: '#FFD23F',     // jasny złoty pasek gracza (wysoka luminancja, wzór ukośnych pasów)
-  hpWrog: '#4B2A7B',      // ciemny fiolet przeciwnika (niska luminancja, wzór kropek)
+  hpWrog: '#8A5CC9',      // średni fiolet przeciwnika (wyraźnie ciemniejszy od złotego, jaśniejszy od tła; wzór kropek)
   hpTlo: '#16203A',
   hpUbytek: '#FFF4D6',
   dobrze: '#1F4FA8',      // "dobrze": ciemny niebieski + ikona ptaszka
@@ -90,21 +93,14 @@ export const LUDZIKI = {
   postawa: { plik: 'assets/ludziki/postawa.png', kierunek: 0 },
   blok: { plik: 'assets/ludziki/blok.png', kierunek: 0 },
   cios: { plik: 'assets/ludziki/cios.png', kierunek: -1 },
-  nunczako: { plik: 'assets/ludziki/nunczako.png', kierunek: 1 },
   skok: { plik: 'assets/ludziki/skok.png', kierunek: 0 },
   radosc: { plik: 'assets/ludziki/radosc.png', kierunek: 0 },
   au: { plik: 'assets/ludziki/au.png', kierunek: 0 },
   fikolek: { plik: 'assets/ludziki/fikolek.png', kierunek: 1 },
   bieg: { plik: 'assets/ludziki/bieg.png', kierunek: 1 },
-  student: { plik: 'assets/ludziki/student.png', kierunek: 0 },
-  czapka: { plik: 'assets/ludziki/czapka.png', kierunek: 0 },
-  tabliczka: { plik: 'assets/ludziki/tabliczka.png', kierunek: 0 },
   boss: { plik: 'assets/sprites/boss.png', kierunek: 1 },
-  zwoj: { plik: 'assets/sprites/zwoj.png', kierunek: 0 },
   mysli: { plik: 'assets/sprites/mysli.png', kierunek: 0 },
-  medytacja: { plik: 'assets/sprites/medytacja.png', kierunek: 0 },
-  wskazuje: { plik: 'assets/sprites/wskazuje.png', kierunek: 1 },
-  atak_shuriken: { plik: 'assets/sprites/atak_shuriken.png', kierunek: 1 }
+  medytacja: { plik: 'assets/sprites/medytacja.png', kierunek: 0 }
 };
 
 /** Funkcje włączane etapami (historia projektu: walka -> pogoda z API -> tryb lekcji i przygoda). */

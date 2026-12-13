@@ -170,10 +170,12 @@ export class PogodaRuchoma {
     };
   }
 
-  krok(dt, wyglad, burza) {
+  krok(dt, wyglad, burza, snieg = false) {
+    this.snieg = snieg;
     if (wyglad === 'deszcz') {
+      const wolniej = snieg ? 0.12 : 1;
       for (const k of this.krople) {
-        k.y += k.v * dt; k.x -= k.v * 0.18 * dt;
+        k.y += k.v * dt * wolniej; k.x -= k.v * (snieg ? 0.05 + 0.04 * Math.sin(k.y / 40) : 0.18) * dt * wolniej;
         const dno = k.blisko ? WYS - 10 : ARENA.ziemia - 20 + this.rng() * 60;
         if (k.y > dno) {
           if (k.blisko && this.rozbryzgi.length < 60) this.rozbryzgi.push({ x: k.x, y: k.y, t: 0 });
@@ -214,11 +216,12 @@ export class PogodaRuchoma {
     if (wyglad !== 'deszcz') return;
     c.save(); c.lineCap = 'round';
     for (const k of this.krople) {
+      if (this.snieg) { c.fillStyle = 'rgba(245,248,255,' + (k.a + 0.2) + ')'; c.beginPath(); c.arc(k.x, k.y, k.gr * 2, 0, 7); c.fill(); continue; }
       c.strokeStyle = 'rgba(205,220,250,' + k.a + ')'; c.lineWidth = k.gr;
       c.beginPath(); c.moveTo(k.x, k.y); c.lineTo(k.x + k.d * 0.18, k.y - k.d); c.stroke();
     }
     c.strokeStyle = 'rgba(205,220,250,0.6)'; c.lineWidth = 1.5;
-    for (const r of this.rozbryzgi) { const s = r.t / 0.25; c.globalAlpha = 1 - s; c.beginPath(); c.ellipse(r.x, r.y, 4 + s * 14, 1.5 + s * 3, 0, 0, 7); c.stroke(); }
+    for (const r of (this.snieg ? [] : this.rozbryzgi)) { const s = r.t / 0.25; c.globalAlpha = 1 - s; c.beginPath(); c.ellipse(r.x, r.y, 4 + s * 14, 1.5 + s * 3, 0, 0, 7); c.stroke(); }
     c.globalAlpha = 1;
     if (this.blysk > 0) { c.fillStyle = 'rgba(235,240,255,' + (this.blysk * 0.45) + ')'; c.fillRect(0, 0, SZER, WYS); }
     c.restore();

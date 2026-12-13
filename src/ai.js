@@ -11,6 +11,9 @@ export class Przeciwnik {
   }
 
   reset() {
+    this.chceSkok = false;
+    this.kontra = false;
+    this.poprzZamach = false;
     this.doDecyzji = 0;
     this.zamiar = 'zblizaj';   // 'zblizaj' | 'stoj' | 'cofaj' | 'blok'
     this.blokDo = 0;
@@ -24,17 +27,29 @@ export class Przeciwnik {
     const d = odstep(ja, gracz);
     const wZasiegu = d <= WALKA.zasieg - 6;
 
+    // każdy nowy zamach gracza w pobliżu jest osobno oceniany: blok albo (rzadziej) unik skokiem
+    const zamach = gracz.rozbieg > 0;
+    if (zamach && !this.poprzZamach && d <= WALKA.zasieg + 30 && ja.ogluszenie <= 0 && ja.rozbieg <= 0) {
+      const los = this.rng();
+      if (los < this.cfg.blokSzansa) { this.zamiar = 'blok'; this.blokDo = 0.3; this.doDecyzji = 0.3; }
+      else if (los < this.cfg.blokSzansa + this.cfg.skokSzansa && ja.y <= 0) { this.chceSkok = true; }
+    }
+    this.poprzZamach = zamach;
+
     if (this.doDecyzji <= 0) {
       this.doDecyzji = this.cfg.reakcjaMs / 1000 * (0.75 + this.rng() * 0.5);
       this.chceAtak = false;
-      if (gracz.rozbieg > 0 && d <= WALKA.zasieg + 20 && this.rng() < this.cfg.blokSzansa) {
-        this.zamiar = 'blok';
-        this.blokDo = 0.32;
+      if (wZasiegu && ja.przerwa <= 0 && (gracz.odbicie > 0 || gracz.przerwa > 0.15) && this.rng() < this.cfg.karanie) {
+        this.zamiar = 'stoj';           // gracz po chybionym albo odbitym ciosie: kara
+        this.chceAtak = true;
+        this.kontra = true;
       } else if (!wZasiegu) {
         this.zamiar = 'zblizaj';
       } else if (ja.przerwa <= 0 && this.rng() < this.cfg.atakSzansa) {
         this.zamiar = 'stoj';
         this.chceAtak = true;
+      } else if ((ja.poCiosie > 0 || ja.przerwa > 0.2) && this.rng() < this.cfg.cofanieSzansa * 3) {
+        this.zamiar = 'cofaj';          // po własnym ciosie odskok, żeby nie oberwać w czasie przerwy
       } else if (this.rng() < this.cfg.cofanieSzansa) {
         this.zamiar = 'cofaj';
       } else {
@@ -50,7 +65,11 @@ export class Przeciwnik {
     } else if (this.zamiar === 'cofaj') {
       if (kierDoGracza > 0) ster.lewo = true; else ster.prawo = true;
     }
-    if (this.chceAtak && wZasiegu && ja.przerwa <= 0) { ster.atak = true; this.chceAtak = false; }
+    if (this.chceAtak && wZasiegu && ja.przerwa <= 0) { ster.atak = true; ster.kontra = this.kontra; this.chceAtak = false; this.kontra = false; }
+    if (this.chceSkok) { ster.skok = true; this.chceSkok = false; }
+    // kontra: zaraz po udanym bloku (rywal odbity) przeciwnik od razu decyduje ponownie
+    if (gracz.odbicie > 0 && this.zamiar === 'blok') { this.doDecyzji = Math.min(this.doDecyzji, 0.05); this.blokDo = 0; }
+    if (gracz.odbicie > 0 && wZasiegu && ja.przerwa <= 0 && !ster.atak && this.rng() < this.cfg.karanie * 0.2) { ster.atak = true; ster.kontra = true; }
     return ster;
   }
 }

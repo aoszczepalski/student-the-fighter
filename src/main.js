@@ -79,6 +79,7 @@ function wygladAreny() {
   if (ui.trybPogody !== 'api') return ui.trybPogody;
   return pogoda.wynik && pogoda.wynik.ok ? pogoda.wynik.wyglad : POGODA.wygladDomyslny;
 }
+function snieg() { return ui.trybPogody === 'api' && pogoda.wynik && pogoda.wynik.ok && pogoda.wynik.snieg; }
 function burza() { return ui.trybPogody === 'api' && pogoda.wynik && pogoda.wynik.ok && pogoda.wynik.burza; }
 function etykietaPogody() {
   if (ui.trybPogody !== 'api') return POGODA.miasto + ': ' + ui.trybPogody + ' (przełącznik ręczny)';
@@ -93,15 +94,18 @@ const maszyna = new MaszynaStanow((z, na) => {
   if (na === 'START') { ui.ekran = 'menu'; czasAnim = 0; }
 });
 
-function startRundy() {
+function startRundy(kontynuujLekcje = false) {
   licznikRund++;
   runda = new Runda({ poziom: ui.poziom, seed: SEED + licznikRund - 1 });
   poprzX = { g: runda.gracz.x, w: runda.wrog.x };
   hud.reset(); efekty.wyczysc(); wejscie.wyczysc(); panel.zamknij();
   ui.skopiowano = false;
   if (ui.tryb === 'lekcja') {
-    const wybrane = filtrujSwiaty(zadaniaWszystkie, [1, 2, 3, 4].filter(s => ui.swiaty[s]));
-    lekcja = new Lekcja({ zadania: wybrane, seed: SEED + licznikRund });
+    if (lekcja && kontynuujLekcje) lekcja.nowaRunda();
+    else {
+      const wybrane = filtrujSwiaty(zadaniaWszystkie, [1, 2, 3, 4].filter(s => ui.swiaty[s]));
+      lekcja = new Lekcja({ zadania: wybrane, seed: SEED + licznikRund });
+    }
   } else lekcja = null;
   efekty.pokazNapis('RUNDA ' + licznikRund, 0.9, POSTACIE_VS);
 }
@@ -113,7 +117,7 @@ function krok(dt) {
   hud.blyskWrog = Math.max(0, (hud.blyskWrog || 0) - dt);
   hud.blyskGracz = Math.max(0, (hud.blyskGracz || 0) - dt);
   efekty.krok(dt);
-  pogodaRuch.krok(dt, wygladAreny(), burza());
+  pogodaRuch.krok(dt, wygladAreny(), burza(), snieg());
   const stan = maszyna.stan;
   if (stan === 'RUNDA') {
     hud.krok(dt, runda);
@@ -172,6 +176,7 @@ function zakonczPytanie() {
   if (ok) {
     const z = runda.superCios();
     if (z) {
+      efekty.shuriken(runda.gracz.x + runda.gracz.patrzy * 60, ARENA.ziemia - 150, z.x, ARENA.ziemia - 150);
       efekty.trafienie(z.x, ARENA.ziemia - 150, z.dmg, false, KOLOR.zloto);
       efekty.liczba(runda.gracz.x, ARENA.ziemia - 270, '+' + z.leczenie + ' HP');
       efekty.pokazNapis('SUPER CIOS!', 0.8);
@@ -198,7 +203,7 @@ wejscie.naKlawisz(e => {
     if (k === 'Escape' || k === 'Enter') maszyna.wyslij('wznow');
     else if (kl === 'q') maszyna.wyslij('menu');
   } else if (stan === 'WYNIK') {
-    if (k === 'Enter') { maszyna.wyslij('ponownie'); startRundy(); }
+    if (k === 'Enter' && czasWyniku > 0.9) { maszyna.wyslij('ponownie'); startRundy(true); }
     else if (k === 'Escape') maszyna.wyslij('menu');
     else if (kl === 'k' && lekcja) kopiujListe();
   } else if (stan === 'PYTANIE') {
@@ -245,7 +250,7 @@ function akcja(a) {
     else if ([1, 2, 3, 4].some(s => ui.swiaty[s])) { ui.tryb = 'lekcja'; ui.ekran = 'menu'; maszyna.wyslij('start'); startRundy(); }
   } else if (rodzaj === 'pauza') maszyna.wyslij(arg === 'wznow' ? 'wznow' : 'menu');
   else if (rodzaj === 'wynik') {
-    if (arg === 'ponownie') { maszyna.wyslij('ponownie'); startRundy(); }
+    if (arg === 'ponownie') { maszyna.wyslij('ponownie'); startRundy(true); }
     else if (arg === 'menu') maszyna.wyslij('menu');
     else if (arg === 'kopiuj') kopiujListe();
   }
@@ -297,7 +302,7 @@ function rysuj(alfa) {
   pogodaRuch.rysujPrzod(c, wyg);
   c.restore();
   const infoLekcji = lekcja ? { zwojNaArenie: !!lekcja.zwoj, moznaPodniesc: lekcja.moznaPodniesc(runda.gracz), doZwoju: lekcja.doZwoju, combo: runda.combo, comboMax: LEKCJA.comboDoZwoju, wzmocnienie: runda.wzmocnienieWroga, koniecZadan: !lekcja.kolejka.length } : null;
-  hud.rysuj(c, runda, etykietaPogody(), pogodaOk(), ui.skala, infoLekcji);
+  hud.rysuj(c, runda, etykietaPogody(), pogodaOk(), ui.skala, stan === 'WYNIK' ? null : infoLekcji, dzwieki.mute);
   if (stan === 'PAUZA') rysujPauze(c, ui, obrazy);
   if (stan === 'PYTANIE') panel.rysuj(c, mysz);
   if (stan === 'WYNIK') rysujWynik(c, ui, obrazy, runda, czasWyniku, lekcja);

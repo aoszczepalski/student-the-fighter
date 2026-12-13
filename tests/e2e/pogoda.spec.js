@@ -2,7 +2,7 @@
 import { test, expect } from '@playwright/test';
 import { otworz, stan, runda, krok, ustawPoziom, walczKlawiatura } from './pomoc.js';
 
-const KOMUNIKAT = 'Warszawa: Nie udało się pobrać pogody. Gramy na arenie domyślnej.';
+const KOMUNIKAT = 'Nie udało się pobrać pogody. Gramy na arenie domyślnej.';
 const pogoda = (page) => page.evaluate(() => window.__gra.pogoda);
 const czekajNaPogode = (page) => page.waitForFunction(() => window.__gra.pogoda.wynik !== null, null, { timeout: 10000 });
 
@@ -16,7 +16,7 @@ test('odpowiedź API z deszczem (kod 63) daje arenę deszczową i etykietę z mi
   expect(await page.evaluate(() => window.__gra.wyglad)).toBe('deszcz');
   await page.keyboard.press('Enter');
   await krok(page, 300);
-  await page.screenshot({ path: 'docs/zrzuty/03-arena-deszcz.png' });
+  await page.screenshot({ path: (process.env.ZRZUTY || 'test-results/zrzuty') + '/03-arena-deszcz.png' });
   expect(bledy).toEqual([]);
 });
 
@@ -27,7 +27,7 @@ test('odpowiedź API z pogodą (kod 1) daje arenę pogodną', async ({ page }) =
   expect(await page.evaluate(() => window.__gra.wyglad)).toBe('pogodnie');
   await page.keyboard.press('Enter');
   await krok(page, 300);
-  await page.screenshot({ path: 'docs/zrzuty/02-arena-pogodnie.png' });
+  await page.screenshot({ path: (process.env.ZRZUTY || 'test-results/zrzuty') + '/02-arena-pogodnie.png' });
   expect(bledy).toEqual([]);
 });
 
@@ -50,7 +50,7 @@ test('zablokowane żądanie pogody: komunikat, arena domyślna, rundę da się u
   await ustawPoziom(page, 'latwy');
   await page.keyboard.press('Enter');
   await krok(page, 130);
-  await page.screenshot({ path: 'docs/zrzuty/07-blad-pogody.png' });
+  await page.screenshot({ path: (process.env.ZRZUTY || 'test-results/zrzuty') + '/07-blad-pogody.png' });
   const r = await walczKlawiatura(page);
   expect(r.faza).toBe('koniec');
   await krok(page, 160);

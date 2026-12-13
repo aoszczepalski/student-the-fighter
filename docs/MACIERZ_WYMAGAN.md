@@ -31,7 +31,7 @@ Każde wymaganie z karty projektu: gdzie jest spełnione, jakim testem sprawdzon
 |---|---|---|---|
 | Każda postać ma zdrowie | `src/combat.js` (`nowyZawodnik`), HUD `src/render/hud.js:57` | "konfiguracja: walka zgodna ze specyfikacją" | `docs/zrzuty/02-arena-pogodnie.png` |
 | Atak trafia w określonym zasięgu | `src/combat.js:32` | "trafienie w zasięgu...", "brak trafienia poza zasięgiem (o 1 piksel...)" | test co do piksela |
-| Obrona zmniejsza obrażenia | `src/combat.js:38` | "blok zmniejsza obrażenia o 70%...", E2E "blok Shift..." | `docs/figma/3-arena-deszcz.png` (tarcza bloku) |
+| Obrona zmniejsza obrażenia | `src/combat.js` (`obliczObrazenia`, odbicie w `rozstrzygnijCios`) | "blok zmniejsza obrażenia o 70%...", "blok odbija atakującego...", E2E "blok Shift..." | `docs/figma/3-arena-deszcz.png` (tarcza bloku) |
 | Krótka przerwa między atakami | `src/combat.js:71` | "przerwa: drugi atak przed 450 ms nie startuje..." | |
 | Przeciwnik zbliża się i atakuje w zasięgu | `src/ai.js:6` | "AI: poza zasięgiem...", "AI: w zasięgu atakuje...", E2E "przegrana..." | `docs/zrzuty/05-wynik-przegrana.png` |
 | Zdrowie 0: walka staje, wynik | `src/round.js:109` | "HP nie spada poniżej 0...", "runda: po zdrowiu 0 walka staje..." | `docs/zrzuty/04-wynik-wygrana.png` |

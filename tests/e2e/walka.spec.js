@@ -5,7 +5,7 @@ import { otworz, stan, runda, krok, ustawPoziom, walczKlawiatura, WALKA, ARENA }
 test('typowa ścieżka: start, runda samą klawiaturą do wygranej, zagraj ponownie z pełnym resetem', async ({ page }) => {
   const bledy = await otworz(page);
   expect(await stan(page)).toBe('START');
-  await page.screenshot({ path: 'docs/zrzuty/01-start.png' });
+  await page.screenshot({ path: (process.env.ZRZUTY || 'test-results/zrzuty') + '/01-start.png' });
   await ustawPoziom(page, 'latwy');
   await page.keyboard.press('Enter');
   expect(await stan(page)).toBe('RUNDA');
@@ -15,7 +15,7 @@ test('typowa ścieżka: start, runda samą klawiaturą do wygranej, zagraj ponow
   expect(r1.wrog.hp).toBe(0);
   await krok(page, 160);
   expect(await stan(page)).toBe('WYNIK');
-  await page.screenshot({ path: 'docs/zrzuty/04-wynik-wygrana.png' });
+  await page.screenshot({ path: (process.env.ZRZUTY || 'test-results/zrzuty') + '/04-wynik-wygrana.png' });
   await page.keyboard.press('Enter');
   expect(await stan(page)).toBe('RUNDA');
   const r2 = await runda(page);
@@ -39,7 +39,7 @@ test('przegrana: gracz stoi, przeciwnik podchodzi i wygrywa', async ({ page }) =
   expect(r.gracz.hp).toBe(0);
   await krok(page, 160);
   expect(await stan(page)).toBe('WYNIK');
-  await page.screenshot({ path: 'docs/zrzuty/05-wynik-przegrana.png' });
+  await page.screenshot({ path: (process.env.ZRZUTY || 'test-results/zrzuty') + '/05-wynik-przegrana.png' });
   expect(bledy).toEqual([]);
 });
 
@@ -65,7 +65,7 @@ test('pauza: Esc zatrzymuje walkę, Esc wznawia', async ({ page }) => {
   await krok(page, 300);
   const po = await runda(page);
   expect(po.czas).toBe(przed.czas);
-  await page.screenshot({ path: 'docs/zrzuty/06-pauza.png' });
+  await page.screenshot({ path: (process.env.ZRZUTY || 'test-results/zrzuty') + '/06-pauza.png' });
   await page.keyboard.press('Escape');
   expect(await stan(page)).toBe('RUNDA');
 });

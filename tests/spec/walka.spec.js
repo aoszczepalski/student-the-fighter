@@ -1,7 +1,7 @@
 /* Logika walki: zasięg, blok, przerwa między atakami, granice areny, koniec walki. */
 import { assert } from './assert.js';
 import { WALKA, ARENA } from '../../src/config.js';
-import { nowyZawodnik, wZasiegu, obliczObrazenia, sprobujAtak, rozstrzygnijCios, krokRuchu, rozdziel, ustawPatrzenie, ograniczDoAreny, odstep } from '../../src/combat.js';
+import { unikSkokiem, nowyZawodnik, wZasiegu, obliczObrazenia, sprobujAtak, rozstrzygnijCios, krokRuchu, rozdziel, ustawPatrzenie, ograniczDoAreny, odstep } from '../../src/combat.js';
 import { utworzRng } from '../../src/rng.js';
 
 const para = (dx) => {
@@ -104,5 +104,25 @@ export default function (t) {
     assert.ok(a.y > 0);
     for (let i = 0; i < 240; i++) krokRuchu(a, {}, 1 / 120);
     assert.rowne(a.y, 0);
+  });
+
+  t('skok jest unikiem: cios z ziemi nie trafia rywala wysoko w powietrzu', () => {
+    const [a, b] = para(200);
+    b.y = WALKA.unikWysokosc + 1;
+    assert.ok(unikSkokiem(a, b));
+    const r = rozstrzygnijCios(a, b);
+    assert.ok(!r.trafiony && r.unik); assert.rowne(b.hp, WALKA.hp);
+    b.y = WALKA.unikWysokosc - 1;
+    assert.ok(rozstrzygnijCios(a, b).trafiony, 'niski skok nie chroni');
+  });
+
+  t('blok odbija atakującego (chwila bezbronności), a blokujący może od razu kontrować', () => {
+    const [a, b] = para(200);
+    b.blok = true; b.przerwa = 0.3;
+    rozstrzygnijCios(a, b);
+    assert.okolo(a.odbicie, WALKA.odbicieMs / 1000, 1e-9);
+    assert.rowne(b.przerwa, 0);
+    assert.ok(!sprobujAtak(a), 'odbity nie atakuje');
+    const x0 = a.x; krokRuchu(a, { prawo: true }, 0.1); assert.rowne(a.x, x0, 'odbity nie chodzi');
   });
 }

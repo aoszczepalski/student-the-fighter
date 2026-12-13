@@ -6,7 +6,7 @@ Jednoosobowa bijatyka przeglądarkowa z motywem studenckim (projekt zaliczeniowy
 
 **Gra:** https://aoszczepalski.github.io/student-the-fighter/
 **Autotest w przeglądarce:** https://aoszczepalski.github.io/student-the-fighter/testy.html
-**Projekt ekranów (Figma):** link w `docs/LINKI.md`
+**Projekt ekranów (Figma):** link w `docs/LINKI.md` (uzupełniany po publikacji)
 
 ![Arena w deszczu](docs/zrzuty/03-arena-deszcz.png)
 
@@ -20,6 +20,8 @@ Jednoosobowa bijatyka przeglądarkowa z motywem studenckim (projekt zaliczeniowy
 | Shift (trzymany) | blok |
 | Enter | start, zagraj ponownie, w trybie lekcji otwarcie zwoju |
 | Esc | pauza i wznowienie, z ekranu wyniku powrót do menu |
+| Q (pauza) | wyjście do menu |
+| K (wynik w trybie lekcji) | kopiowanie listy zadań do schowka |
 | M | dźwięk wł./wył. |
 | P (ekran startowy) | tryb projektora (większe napisy) |
 | Strzałki w menu | wybór pozycji, zmiana poziomu przeciwnika i trybu pogody |
@@ -30,29 +32,31 @@ Całą rundę i kolejną rundę da się rozegrać samą klawiaturą. Mysz dział
 
 - Każdy zawodnik ma 100 HP. Cios zadaje 10 obrażeń i trafia, gdy odstęp między postaciami (od krawędzi do krawędzi) jest nie większy niż 110 px, a atakujący patrzy na rywala.
 - Między ciosami jest przerwa 450 ms. Spacja wciśnięta tuż przed końcem przerwy jest zapamiętana przez 150 ms (bufor wejścia).
-- Blok (Shift) zmniejsza obrażenia o 70% (zaokrąglenie w górę: 10 -> 3) i spowalnia ruch o połowę.
+- Blok (Shift) zmniejsza obrażenia o 70% (zaokrąglenie w górę: 10 -> 3) i spowalnia ruch o połowę. Kto trafi w blok, jest odbity i przez 0,38 s bezbronny, a blokujący może od razu kontrować.
+- Skok (strzałka w górę) jest unikiem: cios z ziemi nie sięga rywala w powietrzu.
 - Trafiony zawodnik jest odpychany o 46 px, więc trzeba znowu podejść.
-- Przeciwnik sam się zbliża, atakuje w zasięgu i czasem blokuje. Trzy poziomy: łatwy, średni, trudny.
+- Przeciwnik sam się zbliża, atakuje w zasięgu, blokuje, odskakuje i karze chybione ciosy. Jego zwykły cios ma widoczny zamach (odchylenie do tyłu), na który można zareagować blokiem albo skokiem; po odbitym ciosie gracza kontruje szybko. Trzy poziomy: łatwy (zamach 300 ms), średni (240 ms), trudny (180 ms).
+- Balans sprawdzony symulacją 200 rund na poziom: samo wciskanie spacji wygrywa ok. 97% rund na łatwym, 40% na średnim i 2% na trudnym; gra blokiem i kontrą wygrywa na każdym poziomie.
 - Zdrowie 0 kończy walkę od razu (nokaut). Po 99 s wygrywa ten, kto ma więcej zdrowia, przy równym jest remis.
 - "Zagraj ponownie" resetuje pozycje, zdrowie, przerwy, zegar, bufory wejścia i efekty.
 
 ## Tryby
 
 1. **WALKA**: tryb zaliczeniowy.
-2. **TRYB LEKCJI** (na korepetycje): nauczyciel wybiera działy (Dojo Potęg, Kosmiczna Notacja, Bambusowy Las Pierwiastków, Finał). Co 15 s walki albo po 5 trafieniach z rzędu na arenie pojawia się zwój. Gracz podchodzi i wciska Enter: walka staje, otwiera się zadanie. Dobra odpowiedź to super cios (25 obrażeń) i +10 HP. Zła odpowiedź pokazuje poprawną przez 3 s, a przeciwnik jest wzmocniony przez 5 s. Na ekranie wyniku jest lista zadań dobrze i źle, przycisk K kopiuje ją do schowka.
+2. **TRYB LEKCJI** (na korepetycje): nauczyciel wybiera działy (Dojo Potęg, Kosmiczna Notacja, Bambusowy Las Pierwiastków, Finał). Pierwszy zwój pojawia się po 5 s walki, kolejne co 15 s albo po 3 trafieniach z rzędu. Gracz podchodzi i wciska Enter: walka staje, otwiera się zadanie. Dobra odpowiedź to super cios (25 obrażeń) i +10 HP. Zła odpowiedź pokazuje poprawną przez 3 s, a przeciwnik jest wzmocniony przez 5 s. Na ekranie wyniku jest lista zadań dobrze i źle, przycisk K kopiuje ją do schowka. "Zagraj ponownie" kontynuuje tę samą lekcję: lista rośnie, a zadania się nie powtarzają.
 3. **PRZYGODA**: oryginalna gra "Ninja Potęg i Pierwiastków" bez zmian w zachowaniu (`przygoda/index.html`).
 
 ## Źródło pogody
 
 - **API:** [Open-Meteo](https://open-meteo.com/), bez klucza, zapytanie z przeglądarki (CORS).
 - **Miasto:** Warszawa (52.23, 21.01).
-- **Żądanie:** `https://api.open-meteo.com/v1/forecast?latitude=52.23&longitude=21.01&current=weather_code,precipitation,is_day&timezone=Europe%2FWarsaw`
+- **Żądanie:** `https://api.open-meteo.com/v1/forecast?latitude=52.23&longitude=21.01&current=weather_code,precipitation&timezone=Europe%2FWarsaw`
 - **Pola:** `current.weather_code` (kod WMO), `current.precipitation` (opad w mm w ostatniej godzinie), `current.time`.
 - **Mapowanie na wygląd areny** (`src/weather.js`):
-  - deszcz: kody 51-67 (mżawka, deszcz, marznący deszcz), 80-82 (przelotny deszcz), 95-99 (burza, z błyskawicami); śnieg 71-77 i 85-86 też daje arenę deszczową z etykietą "śnieg"; każdy kod z opadem większym od zera to też deszcz;
+  - deszcz: kody 51-67 (mżawka, deszcz, marznący deszcz), 80-82 (przelotny deszcz), 95-99 (burza, z błyskawicami); śnieg 71-77 i 85-86 też daje arenę deszczową z etykietą "śnieg" i padającymi płatkami zamiast kropli; każdy kod z opadem większym od zera to też deszcz;
   - pogodnie: kody 0-3 (bezchmurnie do pochmurno) i 45, 48 (mgła).
 - **Etykieta na arenie:** miasto i aktualny warunek, np. `Warszawa: deszcz (kod 63)`.
-- **Licencja danych:** CC BY 4.0, "Weather data by Open-Meteo.com" (link pod grą).
+- **Licencja danych:** CC BY 4.0, "Weather data by Open-Meteo.com" (link pod grą). Darmowe API Open-Meteo jest przeznaczone do użytku niekomercyjnego; projekt jest edukacyjny.
 
 ### Obsługa błędów
 
@@ -86,9 +90,9 @@ Potem otwórz http://localhost:8080. Gra korzysta z modułów ES, więc nie zadz
 
 ```
 npm install            # tylko Playwright do testów E2E
-npm test               # 57 testów jednostkowych (node:test)
+npm test               # testy jednostkowe (node:test)
 npx playwright install chromium
-npx playwright test    # 20 testów E2E w prawdziwej przeglądarce
+npx playwright test    # testy E2E w prawdziwej przeglądarce
 ```
 
 - **Jednostkowe** (`tests/spec`, uruchamiane przez `tests/unit/wszystkie.test.js`): zasięg co do piksela, blok i zaokrąglenie, przerwa 450 ms, 10 000 losowych sekwencji wejścia bez wyjścia poza arenę, nokaut, reset rundy, AI, maszyna stanów, każdy kod WMO 0-99, prawdziwa odpowiedź Open-Meteo, odpowiedzi nieczytelne, błąd sieci, HTTP 500, limit czasu, 44 zadania i ich klucze zgodne z oryginałem, tryb lekcji, kontrast kolorów, brak pauz w tekstach.
@@ -155,24 +159,23 @@ docs/                 analiza, projekt rundy, decyzje, macierz wymagań, obrona,
 | `postawa.png` | `Gemini_Generated_Image_3uy61t3uy61t3uy6.png` |
 | `blok.png` | `Gemini_Generated_Image_hbvx7xhbvx7xhbvx.png` |
 | `cios.png` | `Gemini_Generated_Image_x979flx979flx979.png` |
-| `nunczako.png` | `Gemini_Generated_Image_z77s95z77s95z77s (kopia).png` |
 | `skok.png` | `Gemini_Generated_Image_k8ezwqk8ezwqk8ez.png` |
 | `radosc.png` | `Gemini_Generated_Image_7zggdo7zggdo7zgg.png` |
 | `au.png` | `Gemini_Generated_Image_u6k0w0u6k0w0u6k0.png` |
 | `fikolek.png` | `fikołek.png` |
 | `bieg.png` | `Gemini_Generated_Image_pfappdpfappdpfap.png` |
-| `student.png` | `Gemini_Generated_Image_tke7zbtke7zbtke7.png` |
-| `czapka.png` | `czapka.jpeg` |
-| `tabliczka.png` | `ninja ramka (kopia).png` |
+| `student.png` (strona autotestu) | `Gemini_Generated_Image_tke7zbtke7zbtke7.png` |
+
+  Żeby bohater był jedną postacią, na opaskach póz `blok`, `cios`, `skok`, `radosc`, `au` i `bieg` litera grecka została zamieniona na λ z pozy `postawa` (jak w `fikolek.png`).
 
 - Sprite'y oryginalnej gry (`assets/sprites/*.png`, m.in. złoty boss "Sensei Sesja", zwój, myślący i medytujący ninja): z mojej gry "Ninja Potęg i Pierwiastków", te same postacie matninja.
-- Obrazki zadań (`assets/zadania/*.png`): zrzuty zadań z arkuszy egzaminu ósmoklasisty i zbiorów zadań, użyte w celach edukacyjnych, bez zmian.
+- Obrazki zadań (`assets/zadania/*.png`): zrzuty zadań zamkniętych w formacie egzaminu ósmoklasisty (arkusze CKE i próbne arkusze wydawnictw) z banku zadań matninja.pl, użyte w celach edukacyjnych bez zmian. Plik `questions.json` z oryginalnej gry nie zapisuje źródła pojedynczego zadania, więc nie podaję go przy każdym zadaniu.
 - Arena (budynek kampusu, miasto, drzewa, deszcz, błyskawice), HUD, biret studencki, tarcza bloku, efekty: rysowane kodem na płótnie (`src/render`).
 - Font: Nunito (SIL Open Font License 1.1), pliki lokalne w `assets/fonts`.
 
 **Dźwięki**
 - Walka i tryb lekcji: wszystkie dźwięki są syntezowane w przeglądarce przez Web Audio API (`src/audio.js`): zamach, trafienie, blok, gong, fanfara, porażka, dobrze, źle, zwój. Nie ma żadnych plików audio z zewnątrz.
-- Przygoda: pliki `assets/audio/*.mp3` z oryginalnej gry. W plikach projektu nie ma opisu ich źródła (metadane wskazują tylko koder ffmpeg Lavf58.76), dlatego tryb zaliczeniowy z nich nie korzysta.
+- Przygoda: pliki `assets/audio/*.mp3` (ding, buzz, whoosh, hit, puf, telegraf, gong, fanfara, muzyka_tla) wygenerowane syntezą przez skrypt `tests/narzedzia-dzwieki.py` (numpy + ffmpeg). Zastąpiły pliki z pierwszej wersji gry, których źródła nie dało się ustalić.
 
 ## Użycie AI
 
