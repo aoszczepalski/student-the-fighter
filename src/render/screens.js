@@ -2,6 +2,15 @@
    Każdy przycisk rejestruje prostokąt w ui.przyciski, więc działa też myszą. */
 import { SZER, WYS, KOLOR, POSTACIE, AI_POZIOMY } from '../config.js';
 import { rr, tekst, tekstKontur, clamp, easeOutBack, ptaszek, krzyzyk } from './util.js';
+
+/** Największy rozmiar czcionki (nie większy niż chciany), przy którym napis mieści się w szerokości. */
+function dopasuj(c, s, rozmiar, waga, maxW) {
+  let r = rozmiar;
+  c.font = waga + ' ' + r + 'px Nunito, sans-serif';
+  const w = c.measureText(s).width;
+  if (w > maxW) r = Math.floor(r * maxW / w);
+  return r;
+}
 import { NAZWY_SWIATOW } from '../questions.js';
 
 export const OPCJE_POGODY = [
@@ -24,7 +33,8 @@ function przycisk(c, ui, x, y, w, h, etyk, akcja, aktywny, opcje = {}) {
   rr(c, -w / 2, -h / 2, w, h, 16);
   c.fillStyle = aktywny ? KOLOR.zloto : (opcje.tlo || 'rgba(26,34,56,0.88)'); c.fill();
   c.lineWidth = aktywny ? 5 : 3; c.strokeStyle = aktywny ? KOLOR.noc : KOLOR.pergamin; c.stroke();
-  tekst(c, etyk, 0, 2, Math.round((opcje.rozmiar || 28) * ui.skala), '900', aktywny ? KOLOR.noc : KOLOR.pergamin);
+  const roz = dopasuj(c, etyk, Math.round((opcje.rozmiar || 28) * ui.skala), '900', w - 28);
+  tekst(c, etyk, 0, 2, roz, '900', aktywny ? KOLOR.noc : KOLOR.pergamin);
   c.restore();
   ui.przyciski.push({ x, y, w, h, akcja });
 }
@@ -73,13 +83,28 @@ export function rysujStart(c, ui, obrazy, czas, etykietaPogody) {
     [['←', '→'], 'ruch'], [['↑'], 'skok'], [['Spacja'], 'atak'], [['Shift'], 'blok'],
     [['Esc'], 'pauza'], [['M'], 'dźwięk'], [['Enter'], 'start / zwój'], [['P'], 'projektor']
   ];
+  // kolumny liczone z szerokości napisów, żeby w trybie projektora nic nie wychodziło poza ramkę
+  let skK = ui.skala;
+  const szerKomorki = (klaw, opis, sk) => {
+    c.font = '900 ' + Math.round(16 * sk) + 'px Nunito, sans-serif';
+    let w = 0; for (const k of klaw) w += Math.max(30, c.measureText(k).width + 16) + 6;
+    c.font = '800 ' + Math.round(17 * sk) + 'px Nunito, sans-serif';
+    return w + 2 + c.measureText(opis).width;
+  };
+  const kolumny = (sk) => [0, 1, 2, 3].map(k => Math.max(szerKomorki(...linie[k], sk), szerKomorki(...linie[k + 4], sk)));
+  let kw = kolumny(skK);
+  const miejsce = iw - 40, odstepy = 3 * 18;
+  while (kw.reduce((a, b) => a + b, 0) + odstepy > miejsce && skK > 0.7) { skK -= 0.05; kw = kolumny(skK); }
+  const luz = (miejsce - kw.reduce((a, b) => a + b, 0)) / 3;
+  const kx0 = [0]; for (let k = 1; k < 4; k++) kx0.push(kx0[k - 1] + kw[k - 1] + luz);
   linie.forEach(([klaw, opis], i) => {
     const kol = i % 4, rz = Math.floor(i / 4);
-    let kx = ix + 20 + kol * 182, ky = iy + 62 + rz * 40;
-    for (const k of klaw) kx = klawisz(c, kx, ky, k, ui.skala) + 6;
-    tekst(c, opis, kx + 2, ky, Math.round(17 * ui.skala), '800', KOLOR.granat, 'left');
+    let kx = ix + 20 + kx0[kol], ky = iy + 62 + rz * 40;
+    for (const k of klaw) kx = klawisz(c, kx, ky, k, skK) + 6;
+    tekst(c, opis, kx + 2, ky, Math.round(17 * skK), '800', KOLOR.granat, 'left');
   });
-  tekst(c, 'Trzymaj Shift, żeby blokować. Wygrywa ten, kto pierwszy zbije zdrowie rywala do zera albo ma więcej zdrowia po 99 s.', SZER / 2, iy + 146, Math.round(17 * ui.skala), '800', KOLOR.pergamin);
+  const zasady = 'Trzymaj Shift, żeby blokować. Wygrywa ten, kto pierwszy zbije zdrowie rywala do zera albo ma więcej zdrowia po 99 s.';
+  tekst(c, zasady, SZER / 2, iy + 146, dopasuj(c, zasady, Math.round(17 * ui.skala), '800', SZER - 40), '800', KOLOR.pergamin);
   if (ui.projektor) tekstKontur(c, 'TRYB PROJEKTORA', SZER - 20, 24, 18, '900', KOLOR.zloto, KOLOR.noc, 5, 'right');
 }
 
@@ -134,6 +159,9 @@ export function rysujWynik(c, ui, obrazy, runda, czasWyniku, lekcja) {
   if (a <= 0) return;
   c.globalAlpha = a;
   c.fillStyle = 'rgba(10,14,30,0.82)'; c.fillRect(0, 0, SZER, WYS);
+  // pas pod tytułem mocniej przyciemniony, żeby zamrożone paski i etykiety HP nie prześwitywały
+  const pas = c.createLinearGradient(0, 0, 0, 150); pas.addColorStop(0, 'rgba(10,14,30,0.9)'); pas.addColorStop(1, 'rgba(10,14,30,0)');
+  c.fillStyle = pas; c.fillRect(0, 0, SZER, 150);
   const wyg = runda.wynik === 'wygrana', rem = runda.wynik === 'remis';
   const tytul = wyg ? 'Wygrana!' : (rem ? 'Remis' : 'Przegrana');
   const powod = runda.powod === 'czas' ? 'koniec czasu' : 'nokaut';

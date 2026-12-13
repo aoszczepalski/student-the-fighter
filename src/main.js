@@ -302,7 +302,8 @@ function rysuj(alfa) {
   pogodaRuch.rysujPrzod(c, wyg);
   c.restore();
   const infoLekcji = lekcja ? { zwojNaArenie: !!lekcja.zwoj, moznaPodniesc: lekcja.moznaPodniesc(runda.gracz), doZwoju: lekcja.doZwoju, combo: runda.combo, comboMax: LEKCJA.comboDoZwoju, wzmocnienie: runda.wzmocnienieWroga, koniecZadan: !lekcja.kolejka.length } : null;
-  hud.rysuj(c, runda, etykietaPogody(), pogodaOk(), ui.skala, stan === 'WYNIK' ? null : infoLekcji, dzwieki.mute);
+  // na ekranie wyniku HUD znika, gdy nakładka jest już w pełni widoczna (nie prześwitują paski ani "0 HP")
+  if (stan !== 'WYNIK' || czasWyniku < 1.1) hud.rysuj(c, runda, etykietaPogody(), pogodaOk(), ui.skala, stan === 'WYNIK' ? null : infoLekcji, dzwieki.mute);
   if (stan === 'PAUZA') rysujPauze(c, ui, obrazy);
   if (stan === 'PYTANIE') panel.rysuj(c, mysz);
   if (stan === 'WYNIK') rysujWynik(c, ui, obrazy, runda, czasWyniku, lekcja);

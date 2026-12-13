@@ -21,7 +21,7 @@ export class Efekty {
       const a = Math.random() * Math.PI * 2, v = 160 + Math.random() * 360;
       this.czastki.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 120, t: 0, max: 0.35 + Math.random() * 0.25, r: zablokowany ? 3 : 4 + Math.random() * 3, kolor: zablokowany ? '#FDF6E3' : kolor, gwiazda: !zablokowany && i % 4 === 0 });
     }
-    this.liczby.push({ x: x + (Math.random() - 0.5) * 30, y: y - 20, t: 0, tekst: (zablokowany ? 'BLOK -' : '-') + dmg, zablokowany });
+    this.liczby.push({ x: x + (Math.random() - 0.5) * 30, y: y - 110, t: 0, tekst: (zablokowany ? 'BLOK -' : '-') + dmg, zablokowany });
     this.wstrzas = Math.max(this.wstrzas, zablokowany ? 0.08 : 0.16);
     this.hitStop = 0.06;
   }

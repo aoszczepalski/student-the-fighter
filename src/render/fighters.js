@@ -1,6 +1,6 @@
 /* Rysowanie zawodników z ludzików matninja: dobór pozy do stanu, odbicie w poziomie,
    animacja proceduralna (oddech, podskok, wypad przy ciosie, drżenie po trafieniu). */
-import { ARENA, WALKA, LUDZIKI, KOLOR } from '../config.js';
+import { ARENA, WALKA, LUDZIKI, KOLOR, SZER } from '../config.js';
 import { sylwetka, clamp, easeOut } from './util.js';
 
 const WYS_GRACZA = 235;
@@ -84,7 +84,13 @@ export function rysujWroga(c, obrazy, w, x, czas, wynik, blysk, wzmocnienie) {
   const im = obrazy.boss;
   let y = ARENA.ziemia - w.y, obrot = 0, dx = 0, sx = 1, sy = 1;
   const ko = w.hp <= 0 || wynik === 'wygrana';
-  if (ko) { obrot = w.patrzy * -1.25; y += 20; }
+  if (ko) {
+    obrot = w.patrzy * -1.25; y += 20;
+    // leżący przeciwnik nie może wypaść poza kadr: przesunięcie w stronę środka przy ścianie
+    const dl = 290, kier = -w.patrzy;
+    if (kier > 0 && x + dl > SZER - 20) dx = SZER - 20 - dl - x;
+    if (kier < 0 && x - dl < 20) dx = 20 + dl - x;
+  }
   else if (wynik === 'przegrana') { y -= Math.abs(Math.sin(czas * 5)) * 30; }
   else if (w.ogluszenie > 0) { dx = Math.sin(czas * 70) * 6; obrot = -w.patrzy * 0.12; }
   else if (w.rozbieg > 0) {
