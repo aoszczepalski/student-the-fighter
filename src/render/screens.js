@@ -2,6 +2,7 @@
    Każdy przycisk rejestruje prostokąt w ui.przyciski, więc działa też myszą. */
 import { SZER, WYS, KOLOR, POSTACIE, AI_POZIOMY } from '../config.js';
 import { rr, tekst, tekstKontur, clamp, easeOutBack, ptaszek, krzyzyk } from './util.js';
+import { NAZWY_SWIATOW } from '../questions.js';
 
 /** Największy rozmiar czcionki (nie większy niż chciany), przy którym napis mieści się w szerokości. */
 function dopasuj(c, s, rozmiar, waga, maxW) {
@@ -11,7 +12,6 @@ function dopasuj(c, s, rozmiar, waga, maxW) {
   if (w > maxW) r = Math.floor(r * maxW / w);
   return r;
 }
-import { NAZWY_SWIATOW } from '../questions.js';
 
 export const OPCJE_POGODY = [
   { id: 'api', nazwa: 'na żywo (Open-Meteo)' },

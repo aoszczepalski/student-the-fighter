@@ -74,9 +74,13 @@ test('blok Shift zmniejsza obrażenia od przeciwnika', async ({ page }) => {
   await otworz(page);
   await page.keyboard.press('Enter');
   await krok(page, 130);
-  await page.keyboard.down('Shift');
-  for (let i = 0; i < 40; i++) await krok(page, 60);
-  await page.keyboard.up('Shift');
+  // blok trzymany po 0,5 s i puszczany na jeden krok: przeciwnik nie bije w blok trzymany bez przerwy (D18)
+  for (let i = 0; i < 40; i++) {
+    await page.keyboard.down('Shift');
+    await krok(page, 60);
+    await page.keyboard.up('Shift');
+    await krok(page, 1);
+  }
   const r = await runda(page);
   expect(r.statystyki.zablokowane).toBeGreaterThan(0);
   expect((100 - r.gracz.hp) % 3).toBe(0);

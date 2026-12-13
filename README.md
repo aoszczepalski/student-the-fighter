@@ -37,7 +37,7 @@ Całą rundę i kolejną rundę da się rozegrać samą klawiaturą. Mysz dział
 - Skok (strzałka w górę) jest unikiem: cios z ziemi nie sięga rywala w powietrzu. W powietrzu nie ma ataku, a po wylądowaniu przez 0,28 s nie można uderzyć ani znowu skoczyć; przeciwnik umie to wykorzystać.
 - Trafiony zawodnik jest odpychany o 46 px, więc trzeba znowu podejść.
 - Przeciwnik sam się zbliża, atakuje w zasięgu, blokuje, odskakuje i karze chybione ciosy. Jego zwykły cios ma widoczny zamach (odchylenie do tyłu), na który można zareagować blokiem albo skokiem; po odbitym ciosie gracza kontruje szybko. Trzy poziomy: łatwy (zamach 300 ms), średni (240 ms), trudny (180 ms).
-- Balans sprawdzony symulacją 200 rund na poziom: samo wciskanie spacji wygrywa ok. 97% rund na łatwym, 48% na średnim i 10% na trudnym; skakanie z klikaniem spacji nie wygrywa żadnej rundy; dobrze wyczuty blok z kontrą wygrywa na każdym poziomie (decyzje D12 i D16).
+- Balans sprawdzony symulacją 200 rund na poziom: samo wciskanie spacji wygrywa ok. 97% rund na łatwym, 48% na średnim i 10% na trudnym; skakanie z klikaniem spacji nie wygrywa żadnej rundy; ciągły blok kończy się remisem po 99 s, bo przeciwnik nie bije w mur bloku; dobrze wyczuty blok z kontrą wygrywa na każdym poziomie (decyzje D12, D16 i D18).
 - Zdrowie 0 kończy walkę od razu (nokaut). Po 99 s wygrywa ten, kto ma więcej zdrowia, przy równym jest remis.
 - "Zagraj ponownie" resetuje pozycje, zdrowie, przerwy, zegar, bufory wejścia i efekty.
 

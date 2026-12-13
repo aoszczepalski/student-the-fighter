@@ -120,4 +120,23 @@ export default function (t) {
       assert.ok(wygrane <= 6, poziom + ': skakanie z klikaniem wygrało ' + wygrane + '/20');
     }
   });
+
+  t('balans: ciągły blok z kontrą nie wygrywa (przeciwnik nie bije w mur bloku)', () => {
+    for (const poziom of ['sredni', 'trudny']) {
+      let wygrane = 0;
+      for (let seed = 1; seed <= 10; seed++) {
+        const r = new Runda({ poziom, seed });
+        let t = 0;
+        while (r.faza !== 'koniec' && t < 120) {
+          const g = r.gracz, w = r.wrog;
+          const blisko = Math.abs(w.x - g.x) - WALKA.szerokosc <= WALKA.zasieg - 10;
+          const wej = { prawo: !blisko && w.x > g.x, lewo: !blisko && w.x < g.x };
+          if (blisko && w.odbicie > 0) wej.atak = true; else wej.blok = true;
+          r.krok(KROK_S, wej); t += KROK_S;
+        }
+        if (r.wynik === 'wygrana') wygrane++;
+      }
+      assert.ok(wygrane <= 2, poziom + ': ciągły blok wygrał ' + wygrane + '/10');
+    }
+  });
 }

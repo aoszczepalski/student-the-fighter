@@ -15,6 +15,7 @@ export class Przeciwnik {
     this.kontra = false;
     this.poprzZamach = false;
     this.poprzLadowanie = false;
+    this.blokGracza = 0;
     this.doDecyzji = 0;
     this.zamiar = 'zblizaj';   // 'zblizaj' | 'stoj' | 'cofaj' | 'blok'
     this.blokDo = 0;
@@ -27,6 +28,9 @@ export class Przeciwnik {
     this.blokDo = Math.max(0, this.blokDo - dt);
     const d = odstep(ja, gracz);
     const wZasiegu = d <= WALKA.zasieg - 6;
+    // jak długo gracz trzyma blok bez przerwy: przeciwnik nie wali w ścianę bloku, tylko czeka na otwarcie
+    this.blokGracza = gracz.blok ? this.blokGracza + dt : 0;
+    const murBloku = this.blokGracza > 0.6;
 
     // każdy nowy zamach gracza w pobliżu jest osobno oceniany: blok albo (rzadziej) unik skokiem
     const zamach = gracz.rozbieg > 0;
@@ -46,6 +50,8 @@ export class Przeciwnik {
         this.kontra = true;
       } else if (!wZasiegu) {
         this.zamiar = 'zblizaj';
+      } else if (murBloku && wZasiegu) {
+        this.zamiar = this.rng() < 0.5 ? 'cofaj' : 'stoj';   // gracz stoi w bloku: odejście albo czekanie na otwarcie
       } else if (ja.przerwa <= 0 && this.rng() < this.cfg.atakSzansa) {
         this.zamiar = 'stoj';
         this.chceAtak = true;
@@ -66,6 +72,7 @@ export class Przeciwnik {
     } else if (this.zamiar === 'cofaj') {
       if (kierDoGracza > 0) ster.lewo = true; else ster.prawo = true;
     }
+    if (murBloku && !this.kontra) this.chceAtak = false;
     if (this.chceAtak && wZasiegu && ja.przerwa <= 0) { ster.atak = true; ster.kontra = this.kontra; this.chceAtak = false; this.kontra = false; }
     if (this.chceSkok) { ster.skok = true; this.chceSkok = false; }
     // kontra: zaraz po udanym bloku (rywal odbity) przeciwnik od razu decyduje ponownie
