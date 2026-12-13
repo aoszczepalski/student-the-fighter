@@ -2,7 +2,7 @@
 
 Każda decyzja, której nie rozstrzygało zlecenie, z uzasadnieniem.
 
-- **D1. Prototyp bez Google AI Studio.** Narzędzia AI Studio i Replit nie były dostępne w przeglądarce podczas budowy. Prototyp v0.1 powstał z dosłownego promptu startowego w asystencie AI (Claude), co regulamin dopuszcza. Nie udajemy, że powstał w AI Studio.
+- **D1. Prototyp: v0.1 z asystenta AI, potem powtórka w Google AI Studio.** Na starcie AI Studio i Replit nie były dostępne (brak zalogowania, a Replit Agent wymaga płatnego planu), więc v0.1 powstał z dosłownego promptu w asystencie AI (Claude), co regulamin dopuszcza. Po zalogowaniu ten sam prompt z opisem rozmieszczenia z Figmy uruchomiono w Google AI Studio Build i sprawdzono w podglądzie (`docs/PROTOTYP.md`). Gra rozwijana jest z v0.1, bo ten był już w historii Git.
 - **D2. Dźwięki tylko z własnej syntezy.** Pliki mp3 oryginalnej gry nie mają opisanego źródła (metadane wskazują tylko koder ffmpeg Lavf58.76). Walka i lekcja używają dźwięków generowanych w przeglądarce (Web Audio API, `src/audio.js`), a pliki przygody zostały wygenerowane od nowa skryptem `tests/narzedzia-dzwieki.py` pod tymi samymi nazwami.
 - **D3. Śnieg = arena deszczowa.** Projekt wymaga dwóch wyglądów. Kody śniegu WMO (71-77, 85-86) są opadem, więc dają arenę deszczową z etykietą "śnieg". Opad większy od zera przy kodzie bez opadu też daje deszcz.
 - **D4. Open-Meteo, Warszawa.** API bez klucza, z nagłówkiem CORS, dane na licencji CC BY 4.0 (link "Weather data by Open-Meteo.com" pod grą, zgodnie z warunkami licencji). Pola: `current.weather_code` (kod WMO) i `current.precipitation` (mm w ostatniej godzinie).
