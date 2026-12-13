@@ -1,7 +1,10 @@
 /* Wspólne kroki testów E2E: start gry w trybie ręcznego kroku, gracz-bot sterowany klawiaturą, zbieranie błędów konsoli. */
 import { expect } from '@playwright/test';
 
-export async function otworz(page, parametry = '') {
+/** Domyślnie odpowiedź API pogody jest kontrolowana (pogodnie), żeby testy nie zależały od sieci.
+    Testy pogody podmieniają ją przez opcję `pogoda` albo same ustawiają page.route. */
+export async function otworz(page, parametry = '', { pogoda = 'mocks/pogodnie.json' } = {}) {
+  if (pogoda) await page.route('**/api.open-meteo.com/**', async r => r.fulfill({ path: pogoda, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' } }));
   const bledy = [];
   page.on('pageerror', e => bledy.push('pageerror: ' + e.message));
   page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') bledy.push(m.type() + ': ' + m.text()); });

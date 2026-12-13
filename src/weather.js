@@ -92,6 +92,6 @@ export async function pobierzPogode({ url = adresApi(), fetchImpl = globalThis.f
 /** Tekst etykiety na arenie, np. "Warszawa: deszcz (kod 61)". */
 export function tekstEtykiety(p) {
   if (!p) return POGODA.miasto + ': ładowanie pogody...';
-  if (!p.ok) return POGODA.miasto + ': brak danych, arena domyślna';
+  if (!p.ok) return POGODA.miasto + ': ' + POGODA.komunikatBledu;
   return (p.miasto || POGODA.miasto) + ': ' + p.etykieta + ' (kod ' + p.kod + ')';
 }

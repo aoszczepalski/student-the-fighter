@@ -108,4 +108,4 @@ export const LUDZIKI = {
 };
 
 /** Funkcje włączane etapami (historia projektu: walka -> pogoda z API -> tryb lekcji i przygoda). */
-export const FUNKCJE = { pogodaApi: false, lekcja: false, przygoda: false };
+export const FUNKCJE = { pogodaApi: true, lekcja: false, przygoda: false };

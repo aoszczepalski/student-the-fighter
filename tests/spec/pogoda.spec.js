@@ -62,6 +62,7 @@ export default function (t, zasoby) {
   t('pobieranie: HTTP 500 daje komunikat i arenę domyślną', async () => {
     const p = await pobierzPogode({ url: 'x', fetchImpl: () => odpowiedz(500, 'Internal Server Error') });
     assert.ok(!p.ok); assert.rowne(p.powod, 'http'); assert.rowne(p.komunikat, POGODA.komunikatBledu); assert.rowne(p.wyglad, 'pogodnie');
+    assert.rowne(tekstEtykiety(p), 'Warszawa: Nie udało się pobrać pogody. Gramy na arenie domyślnej.');
   });
 
   t('pobieranie: błąd sieci (zablokowane żądanie) daje komunikat i arenę domyślną', async () => {

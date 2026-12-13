@@ -43,7 +43,7 @@ export class Hud {
 
     // etykieta pogody (miasto + warunek)
     c.font = '800 ' + Math.round(20 * skala) + 'px Nunito, sans-serif';
-    const w = Math.min(560, c.measureText(etykietaPogody).width + 70);
+    const w = Math.min(760, c.measureText(etykietaPogody).width + 70);
     rr(c, cx - w / 2, 112, w, 38 * skala, 19 * skala);
     c.fillStyle = pogodaOk ? 'rgba(26,34,56,0.82)' : 'rgba(253,246,227,0.92)'; c.fill();
     c.lineWidth = 2; c.strokeStyle = pogodaOk ? KOLOR.pergamin : KOLOR.granat; c.stroke();
