@@ -1,6 +1,6 @@
 /* E2E walki: runda samą klawiaturą, druga runda z pełnym resetem, przegrana, granice areny, pauza. */
 import { test, expect } from '@playwright/test';
-import { otworz, stan, runda, krok, ustawPoziom, walczKlawiatura } from './pomoc.js';
+import { otworz, stan, runda, krok, ustawPoziom, walczKlawiatura, WALKA, ARENA } from './pomoc.js';
 
 test('typowa ścieżka: start, runda samą klawiaturą do wygranej, zagraj ponownie z pełnym resetem', async ({ page }) => {
   const bledy = await otworz(page);
@@ -21,7 +21,7 @@ test('typowa ścieżka: start, runda samą klawiaturą do wygranej, zagraj ponow
   const r2 = await runda(page);
   expect(r2.nr).toBe(2);
   expect(r2.gracz.hp).toBe(100); expect(r2.wrog.hp).toBe(100);
-  expect(r2.gracz.x).toBe(330); expect(r2.wrog.x).toBe(950);
+  expect(r2.gracz.x).toBe(WALKA.startGracz); expect(r2.wrog.x).toBe(WALKA.startWrog);
   expect(r2.gracz.przerwa).toBe(0); expect(r2.wrog.przerwa).toBe(0);
   expect(r2.czas).toBe(99); expect(r2.faza).toBe('intro');
   await krok(page, 130);
@@ -48,11 +48,11 @@ test('granice areny: postać nie wychodzi poza lewą ani prawą krawędź', asyn
   await page.keyboard.press('Enter');
   await krok(page, 130);
   await page.keyboard.down('ArrowLeft'); await krok(page, 600); await page.keyboard.up('ArrowLeft');
-  expect((await runda(page)).gracz.x).toBe(60 + 70);
+  expect((await runda(page)).gracz.x).toBe(ARENA.lewa + WALKA.szerokosc / 2);
   await page.keyboard.down('ArrowRight'); await krok(page, 900); await page.keyboard.up('ArrowRight');
   const r = await runda(page);
-  expect(r.gracz.x).toBeLessThanOrEqual(1220 - 70);
-  expect(Math.abs(r.wrog.x - r.gracz.x)).toBeGreaterThanOrEqual(140 - 1e-6);
+  expect(r.gracz.x).toBeLessThanOrEqual(ARENA.prawa - WALKA.szerokosc / 2);
+  expect(Math.abs(r.wrog.x - r.gracz.x)).toBeGreaterThanOrEqual(WALKA.szerokosc - 1e-6);
 });
 
 test('pauza: Esc zatrzymuje walkę, Esc wznawia', async ({ page }) => {

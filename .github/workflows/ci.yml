@@ -1,0 +1,80 @@
+# Testy jednostkowe i E2E -> wdrożenie na GitHub Pages (tylko przy zielonych testach) -> test dymny na żywej stronie z prawdziwym API pogody.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  testy:
+    name: Testy jednostkowe i E2E
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Testy jednostkowe (node:test)
+        run: npm test
+      - name: Przeglądarka do testów E2E
+        run: npx playwright install --with-deps chromium
+      - name: Testy E2E (Playwright)
+        run: npx playwright test
+      - name: Raport testów
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raport-playwright
+          path: playwright-report
+          retention-days: 14
+
+  wdrozenie:
+    name: Wdrożenie na GitHub Pages
+    needs: testy
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  smoke:
+    name: Test na żywej stronie (prawdziwe API)
+    needs: wdrozenie
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Odczekaj na publikację
+        run: sleep 20
+      - name: Smoke na żywym adresie
+        env:
+          SMOKE_URL: ${{ needs.wdrozenie.outputs.url }}
+        run: npx playwright test

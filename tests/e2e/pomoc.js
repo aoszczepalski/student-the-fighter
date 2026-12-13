@@ -1,5 +1,7 @@
 /* Wspólne kroki testów E2E: start gry w trybie ręcznego kroku, gracz-bot sterowany klawiaturą, zbieranie błędów konsoli. */
 import { expect } from '@playwright/test';
+import { WALKA, ARENA } from '../../src/config.js';
+export { WALKA, ARENA };
 
 /** Domyślnie odpowiedź API pogody jest kontrolowana (pogodnie), żeby testy nie zależały od sieci.
     Testy pogody podmieniają ją przez opcję `pogoda` albo same ustawiają page.route. */
@@ -34,7 +36,7 @@ export async function walczKlawiatura(page, maxKrokow = 20000) {
   while (kroki < maxKrokow) {
     const r = await runda(page);
     if (r.faza === 'koniec') break;
-    const dyst = Math.abs(r.wrog.x - r.gracz.x) - 140;
+    const dyst = Math.abs(r.wrog.x - r.gracz.x) - WALKA.szerokosc;
     const kier = r.wrog.x > r.gracz.x ? 'ArrowRight' : 'ArrowLeft';
     const chce = dyst > 95 ? kier : null;
     if (chce !== trzymam) { if (trzymam) await page.keyboard.up(trzymam); if (chce) await page.keyboard.down(chce); trzymam = chce; }

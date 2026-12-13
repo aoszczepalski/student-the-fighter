@@ -70,8 +70,8 @@ export function rysujStart(c, ui, obrazy, czas, etykietaPogody) {
   c.lineWidth = 4; c.strokeStyle = KOLOR.granat; c.stroke();
   tekst(c, 'Sterowanie', ix + 24, iy + 24, Math.round(22 * ui.skala), '900', KOLOR.granat, 'left');
   const linie = [
-    [['←', '→'], 'ruch'], [['↑'], 'skok'], [['Spacja'], 'atak'], [['Shift'], 'blok (trzymaj)'],
-    [['Esc'], 'pauza'], [['M'], 'dźwięk'], [['Enter'], 'start / zwój'], [['P'], 'tryb projektora']
+    [['←', '→'], 'ruch'], [['↑'], 'skok'], [['Spacja'], 'atak'], [['Shift'], 'blok'],
+    [['Esc'], 'pauza'], [['M'], 'dźwięk'], [['Enter'], 'start / zwój'], [['P'], 'projektor']
   ];
   linie.forEach(([klaw, opis], i) => {
     const kol = i % 4, rz = Math.floor(i / 4);
@@ -79,7 +79,7 @@ export function rysujStart(c, ui, obrazy, czas, etykietaPogody) {
     for (const k of klaw) kx = klawisz(c, kx, ky, k, ui.skala) + 6;
     tekst(c, opis, kx + 2, ky, Math.round(17 * ui.skala), '800', KOLOR.granat, 'left');
   });
-  tekst(c, 'Wygrywa ten, kto pierwszy zbije zdrowie rywala do zera albo ma więcej zdrowia po 99 s.', SZER / 2, iy + 146, Math.round(17 * ui.skala), '800', KOLOR.pergamin);
+  tekst(c, 'Trzymaj Shift, żeby blokować. Wygrywa ten, kto pierwszy zbije zdrowie rywala do zera albo ma więcej zdrowia po 99 s.', SZER / 2, iy + 146, Math.round(17 * ui.skala), '800', KOLOR.pergamin);
   if (ui.projektor) tekstKontur(c, 'TRYB PROJEKTORA', SZER - 20, 24, 18, '900', KOLOR.zloto, KOLOR.noc, 5, 'right');
 }
 

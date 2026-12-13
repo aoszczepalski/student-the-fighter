@@ -18,7 +18,7 @@ export const WALKA = {
   predkosc: 380,          // px/s
   skok: 1000,             // px/s prędkość początkowa skoku
   grawitacja: 2900,       // px/s^2
-  szerokosc: 140,         // hitbox (szerokość ciała ludzika na arenie)
+  szerokosc: 170,         // hitbox (szerokość ciała ludzika na arenie)
   wysokosc: 210,
   odrzut: 46,             // px odepchnięcia po trafieniu (wypycha z zasięgu, trzeba znów podejść)
   ogluszenieMs: 170,      // po trafieniu bez bloku
