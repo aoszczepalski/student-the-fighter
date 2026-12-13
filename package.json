@@ -1,0 +1,17 @@
+{
+  "name": "student-the-fighter",
+  "version": "1.0.0",
+  "description": "Student The Fighter: Ninja Potęg i Pierwiastków. Przeglądarkowa bijatyka z pogodą z Open-Meteo i trybem lekcji (matninja.pl).",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node tests/serwer.mjs 8080",
+    "test": "node --test tests/unit/wszystkie.test.js",
+    "test:e2e": "playwright test",
+    "test:wszystko": "node --test tests/unit/wszystkie.test.js && playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49.1"
+  },
+  "license": "UNLICENSED"
+}

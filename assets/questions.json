@@ -1,0 +1,768 @@
+{
+  "wersja": 2,
+  "zadania": [
+    {
+      "id": "1",
+      "obrazek": "assets/zadania/1.png",
+      "swiat": 1,
+      "bramka": 8,
+      "typ": "PF2",
+      "poprawna": [
+        "F",
+        "P"
+      ],
+      "aktywne": true,
+      "uwagi": "kolejnosc = kolejnosc zdan na obrazku",
+      "wrog": "adept",
+      "trudnosc": 2,
+      "tagi": [
+        "potegi"
+      ]
+    },
+    {
+      "id": "2",
+      "obrazek": "assets/zadania/2.png",
+      "swiat": 4,
+      "bramka": 3,
+      "typ": "LUKI2",
+      "poprawna": [
+        "A",
+        "D"
+      ],
+      "aktywne": true,
+      "uwagi": "luka I: wybor A/B, luka II: wybor C/D",
+      "wrog": "sensei",
+      "trudnosc": 3,
+      "tagi": [
+        "pierwiastki",
+        "szacowanie"
+      ]
+    },
+    {
+      "id": "3",
+      "obrazek": "assets/zadania/3.png",
+      "swiat": 1,
+      "bramka": 7,
+      "typ": "ABCD",
+      "poprawna": "D",
+      "aktywne": true,
+      "uwagi": "",
+      "wrog": "uczen",
+      "trudnosc": 1,
+      "tagi": [
+        "potegi",
+        "szesciany"
+      ]
+    },
+    {
+      "id": "4",
+      "obrazek": "assets/zadania/4.png",
+      "swiat": 3,
+      "bramka": 9,
+      "typ": "LUKI2",
+      "poprawna": [
+        "A",
+        "D"
+      ],
+      "aktywne": true,
+      "uwagi": "luka I: wybor A/B, luka II: wybor C/D",
+      "wrog": "duch",
+      "trudnosc": 2,
+      "tagi": [
+        "pierwiastki"
+      ]
+    },
+    {
+      "id": "5",
+      "obrazek": "assets/zadania/5.png",
+      "swiat": 1,
+      "bramka": 10,
+      "typ": "LUKI2",
+      "poprawna": [
+        "B",
+        "D"
+      ],
+      "aktywne": true,
+      "uwagi": "luka I: wybor A/B, luka II: wybor C/D",
+      "wrog": "uczen",
+      "trudnosc": 2,
+      "tagi": [
+        "potegi"
+      ]
+    },
+    {
+      "id": "6",
+      "obrazek": "assets/zadania/6.png",
+      "swiat": 3,
+      "bramka": 3,
+      "typ": "ABCD",
+      "poprawna": "C",
+      "aktywne": true,
+      "uwagi": "",
+      "wrog": "cien",
+      "trudnosc": 1,
+      "tagi": [
+        "pierwiastki",
+        "szacowanie"
+      ]
+    },
+    {
+      "id": "7",
+      "obrazek": "assets/zadania/7.png",
+      "swiat": 1,
+      "bramka": 3,
+      "typ": "ABCD",
+      "poprawna": "C",
+      "aktywne": true,
+      "uwagi": "",
+      "wrog": "kukla",
+      "fala": "zasadzka1",
+      "trudnosc": 1,
+      "tagi": [
+        "potegi"
+      ]
+    },
+    {
+      "id": "8",
+      "obrazek": "assets/zadania/8.png",
+      "swiat": 1,
+      "bramka": 1,
+      "typ": "ABCD",
+      "poprawna": "A",
+      "aktywne": true,
+      "uwagi": "",
+      "wrog": "kukla",
+      "trudnosc": 1,
+      "tagi": [
+        "potegi",
+        "arytmetyka"
+      ]
+    },
+    {
+      "id": "9",
+      "obrazek": "assets/zadania/9.png",
+      "swiat": 2,
+      "bramka": 3,
+      "typ": "ABCD",
+      "poprawna": "A",
+      "aktywne": true,
+      "uwagi": "",
+      "wrog": "lowca",
+      "trudnosc": 1,
+      "tagi": [
+        "notacja",
+        "potegi10"
+      ]
+    },
+    {
+      "id": "10",
+      "obrazek": "assets/zadania/10.png",
+      "swiat": 3,
+      "bramka": 1,
+      "typ": "ABCD",
+      "poprawna": "C",
+      "aktywne": true,
+      "uwagi": "",
+      "wrog": "duch",
+      "trudnosc": 1,
+      "tagi": [
+        "pierwiastki",
+        "szacowanie"
+      ]
+    },
+    {
+      "id": "11",
+      "obrazek": "assets/zadania/11.png",
+      "swiat": 2,
+      "bramka": 5,
+      "typ": "ABCD",
+      "poprawna": "A",
+      "aktywne": true,
+      "uwagi": "",
+      "wrog": "golem",
+      "fala": "roj1",
+      "trudnosc": 1,
+      "tagi": [
+        "potegi"
+      ]
+    },
+    {
+      "id": "12",
+      "obrazek": "assets/zadania/12.png",
+      "swiat": 1,
+      "bramka": 6,
+      "typ": "ABCD",
+      "poprawna": "D",
+      "aktywne": true,
+      "uwagi": "",
+      "wrog": "uczen",
+      "trudnosc": 1,
+      "tagi": [
+        "potegi",
+        "ujemne"
+      ]
+    },
+    {
+      "id": "13",
+      "obrazek": "assets/zadania/13.png",
+      "swiat": 1,
+      "bramka": 11,
+      "typ": "LUKI2",
+      "poprawna": [
+        "A",
+        "D"
+      ],
+      "aktywne": true,
+      "uwagi": "luka I: wybor A/B, luka II: wybor C/D",
+      "wrog": "adept",
+      "trudnosc": 2,
+      "tagi": [
+        "potegi",
+        "litery"
+      ]
+    },
+    {
+      "id": "14",
+      "obrazek": "assets/zadania/14.png",
+      "swiat": 1,
+      "bramka": 12,
+      "typ": "LUKI2",
+      "poprawna": [
+        "B",
+        "D"
+      ],
+      "aktywne": true,
+      "uwagi": "luka I: wybor A/B, luka II: wybor C/D",
+      "wrog": "uczen",
+      "trudnosc": 2,
+      "tagi": [
+        "potegi"
+      ]
+    },
+    {
+      "id": "15",
+      "obrazek": "assets/zadania/15.png",
+      "swiat": 4,
+      "bramka": 4,
+      "typ": "ABCDE",
+      "poprawna": "E",
+      "aktywne": true,
+      "uwagi": "",
+      "wrog": "sensei",
+      "trudnosc": 3,
+      "tagi": [
+        "potegi",
+        "pierwiastki"
+      ]
+    },
+    {
+      "id": "16",
+      "obrazek": "assets/zadania/16.png",
+      "swiat": 2,
+      "bramka": 2,
+      "typ": "ABCD",
+      "poprawna": "A",
+      "aktywne": true,
+      "uwagi": "",
+      "wrog": "golem",
+      "trudnosc": 1,
+      "tagi": [
+        "notacja"
+      ]
+    },
+    {
+      "id": "17",
+      "obrazek": "assets/zadania/17.png",
+      "swiat": 3,
+      "bramka": 2,
+      "typ": "ABCD",
+      "poprawna": "A",
+      "aktywne": true,
+      "uwagi": "",
+      "wrog": "duch",
+      "trudnosc": 1,
+      "tagi": [
+        "pierwiastki",
+        "szacowanie"
+      ]
+    },
+    {
+      "id": "18",
+      "obrazek": "assets/zadania/18.png",
+      "swiat": 1,
+      "bramka": 4,
+      "typ": "ABCD",
+      "poprawna": "D",
+      "aktywne": true,
+      "uwagi": "",
+      "wrog": "kukla",
+      "fala": "zasadzka1",
+      "trudnosc": 1,
+      "tagi": [
+        "potegi"
+      ]
+    },
+    {
+      "id": "19",
+      "obrazek": "assets/zadania/19.png",
+      "swiat": 3,
+      "bramka": 11,
+      "typ": "LUKI2",
+      "poprawna": [
+        "B",
+        "C"
+      ],
+      "aktywne": true,
+      "uwagi": "luka I: wybor A/B, luka II: wybor C/D",
+      "wrog": "duch",
+      "trudnosc": 2,
+      "tagi": [
+        "pierwiastki",
+        "ulamki"
+      ]
+    },
+    {
+      "id": "20",
+      "obrazek": "assets/zadania/20.png",
+      "swiat": 1,
+      "bramka": 5,
+      "typ": "ABCD",
+      "poprawna": "D",
+      "aktywne": true,
+      "uwagi": "",
+      "wrog": "kukla",
+      "fala": "zasadzka1",
+      "trudnosc": 1,
+      "tagi": [
+        "potegi"
+      ]
+    },
+    {
+      "id": "21",
+      "obrazek": "assets/zadania/21.png",
+      "swiat": 3,
+      "bramka": 12,
+      "typ": "LUKI2",
+      "poprawna": [
+        "A",
+        "C"
+      ],
+      "aktywne": true,
+      "uwagi": "luka I: wybor A/B, luka II: wybor C/D",
+      "wrog": "cien",
+      "trudnosc": 2,
+      "tagi": [
+        "pierwiastki",
+        "porownywanie"
+      ]
+    },
+    {
+      "id": "22",
+      "obrazek": "assets/zadania/22.png",
+      "swiat": 2,
+      "bramka": 7,
+      "typ": "PF2",
+      "poprawna": [
+        "F",
+        "P"
+      ],
+      "aktywne": true,
+      "uwagi": "kolejnosc = kolejnosc zdan na obrazku",
+      "wrog": "golem_o",
+      "trudnosc": 3,
+      "tagi": [
+        "notacja",
+        "geometria"
+      ]
+    },
+    {
+      "id": "23",
+      "obrazek": "assets/zadania/23.png",
+      "swiat": 3,
+      "bramka": 6,
+      "typ": "ABCD",
+      "poprawna": "D",
+      "aktywne": true,
+      "uwagi": "",
+      "wrog": "duch",
+      "trudnosc": 1,
+      "tagi": [
+        "pierwiastki",
+        "wlaczanie"
+      ]
+    },
+    {
+      "id": "24",
+      "obrazek": "assets/zadania/24.png",
+      "swiat": 2,
+      "bramka": 8,
+      "typ": "LUKI2",
+      "poprawna": [
+        "B",
+        "D"
+      ],
+      "aktywne": true,
+      "uwagi": "luka I: wybor A/B, luka II: wybor C/D",
+      "wrog": "golem_o",
+      "trudnosc": 3,
+      "tagi": [
+        "notacja",
+        "potegi"
+      ]
+    },
+    {
+      "id": "25",
+      "obrazek": "assets/zadania/25.png",
+      "swiat": 1,
+      "bramka": 13,
+      "typ": "LUKI2",
+      "poprawna": [
+        "A",
+        "D"
+      ],
+      "aktywne": true,
+      "uwagi": "luka I: wybor A/B, luka II: wybor C/D",
+      "wrog": "adept",
+      "trudnosc": 2,
+      "tagi": [
+        "potegi",
+        "ujemne"
+      ]
+    },
+    {
+      "id": "26",
+      "obrazek": "assets/zadania/26.png",
+      "swiat": 3,
+      "bramka": 10,
+      "typ": "LUKI2",
+      "poprawna": [
+        "A",
+        "C"
+      ],
+      "aktywne": true,
+      "uwagi": "luka I: wybor A/B, luka II: wybor C/D",
+      "wrog": "cien",
+      "trudnosc": 2,
+      "tagi": [
+        "pierwiastki"
+      ]
+    },
+    {
+      "id": "27",
+      "obrazek": "assets/zadania/27.png",
+      "swiat": 3,
+      "bramka": 5,
+      "typ": "ABCD",
+      "poprawna": "B",
+      "aktywne": true,
+      "uwagi": "",
+      "wrog": "cien",
+      "trudnosc": 1,
+      "tagi": [
+        "pierwiastki",
+        "rozdzielnosc"
+      ]
+    },
+    {
+      "id": "28",
+      "obrazek": "assets/zadania/28.png",
+      "swiat": 1,
+      "bramka": 15,
+      "typ": "ABCDE",
+      "poprawna": "E",
+      "aktywne": true,
+      "uwagi": "",
+      "wrog": "kukla_sto",
+      "trudnosc": 3,
+      "tagi": [
+        "potegi"
+      ]
+    },
+    {
+      "id": "29",
+      "obrazek": "assets/zadania/29.png",
+      "swiat": 1,
+      "bramka": 14,
+      "typ": "ABCDE",
+      "poprawna": "B",
+      "aktywne": true,
+      "uwagi": "korekta wzgledem CSV: 5 opcji A-E na obrazku",
+      "wrog": "kukla_sto",
+      "trudnosc": 3,
+      "tagi": [
+        "potegi",
+        "arytmetyka"
+      ]
+    },
+    {
+      "id": "30",
+      "obrazek": "assets/zadania/30.png",
+      "swiat": 1,
+      "bramka": 2,
+      "typ": "ABCD",
+      "poprawna": "D",
+      "aktywne": true,
+      "uwagi": "",
+      "wrog": "kukla",
+      "trudnosc": 1,
+      "tagi": [
+        "potegi",
+        "ujemne"
+      ]
+    },
+    {
+      "id": "31",
+      "obrazek": "assets/zadania/31.png",
+      "swiat": 2,
+      "bramka": 1,
+      "typ": "ABCD",
+      "poprawna": "B",
+      "aktywne": true,
+      "uwagi": "",
+      "wrog": "golem",
+      "trudnosc": 1,
+      "tagi": [
+        "notacja",
+        "planety"
+      ]
+    },
+    {
+      "id": "32",
+      "obrazek": "assets/zadania/32.png",
+      "swiat": 2,
+      "bramka": 6,
+      "typ": "ABCD",
+      "poprawna": "B",
+      "aktywne": true,
+      "uwagi": "",
+      "wrog": "golem",
+      "fala": "roj1",
+      "trudnosc": 1,
+      "tagi": [
+        "potegi",
+        "notacja"
+      ]
+    },
+    {
+      "id": "33",
+      "obrazek": "assets/zadania/33.png",
+      "swiat": 3,
+      "bramka": 7,
+      "typ": "ABCD",
+      "poprawna": "D",
+      "aktywne": true,
+      "uwagi": "",
+      "wrog": "cien",
+      "trudnosc": 1,
+      "tagi": [
+        "pierwiastki",
+        "szacowanie"
+      ]
+    },
+    {
+      "id": "34",
+      "obrazek": "assets/zadania/34.png",
+      "swiat": 3,
+      "bramka": 14,
+      "typ": "LUKI2",
+      "poprawna": [
+        "B",
+        "D"
+      ],
+      "aktywne": true,
+      "uwagi": "luka I: wybor A/B, luka II: wybor C/D",
+      "wrog": "cien",
+      "trudnosc": 2,
+      "tagi": [
+        "pierwiastki",
+        "wyrazenia"
+      ]
+    },
+    {
+      "id": "35",
+      "obrazek": "assets/zadania/35.png",
+      "swiat": 4,
+      "bramka": 1,
+      "typ": "PF2",
+      "poprawna": [
+        "P",
+        "F"
+      ],
+      "aktywne": true,
+      "uwagi": "korekta wzgledem CSV: to zadanie P/F (P;F), nie obliczeniowe",
+      "wrog": "sensei",
+      "trudnosc": 3,
+      "tagi": [
+        "potegi",
+        "pulapka-dodawania"
+      ]
+    },
+    {
+      "id": "36",
+      "obrazek": "assets/zadania/36.png",
+      "swiat": 3,
+      "bramka": 15,
+      "typ": "LUKI2",
+      "poprawna": [
+        "B",
+        "C"
+      ],
+      "aktywne": true,
+      "uwagi": "luka I: wybor A/B, luka II: wybor C/D",
+      "wrog": "tengu",
+      "trudnosc": 3,
+      "tagi": [
+        "pierwiastki",
+        "wymiernosc"
+      ]
+    },
+    {
+      "id": "37",
+      "obrazek": "assets/zadania/37.png",
+      "swiat": 2,
+      "bramka": 4,
+      "typ": "ABCD",
+      "poprawna": "C",
+      "aktywne": true,
+      "uwagi": "",
+      "wrog": "lowca",
+      "trudnosc": 1,
+      "tagi": [
+        "potegi",
+        "sumy"
+      ]
+    },
+    {
+      "id": "38",
+      "obrazek": "assets/zadania/38.png",
+      "swiat": 3,
+      "bramka": 16,
+      "typ": "LUKI2",
+      "poprawna": [
+        "B",
+        "D"
+      ],
+      "aktywne": true,
+      "uwagi": "luka I: wybor A/B, luka II: wybor C/D",
+      "wrog": "tengu",
+      "trudnosc": 3,
+      "tagi": [
+        "pierwiastki",
+        "potegi"
+      ]
+    },
+    {
+      "id": "39",
+      "obrazek": "assets/zadania/39.png",
+      "swiat": 1,
+      "bramka": 9,
+      "typ": "LUKI2",
+      "poprawna": [
+        "B",
+        "D"
+      ],
+      "aktywne": true,
+      "uwagi": "luka I: wybor A/B, luka II: wybor C/D",
+      "wrog": "adept",
+      "trudnosc": 2,
+      "tagi": [
+        "potegi"
+      ]
+    },
+    {
+      "id": "40",
+      "obrazek": "assets/zadania/40.png",
+      "swiat": 4,
+      "bramka": 5,
+      "typ": "TN_ABC",
+      "poprawna": [
+        "TAK",
+        "C"
+      ],
+      "aktywne": true,
+      "uwagi": "boss: TAK/NIE + uzasadnienie A/B/C",
+      "wrog": "sensei",
+      "trudnosc": 3,
+      "tagi": [
+        "potegi",
+        "podzielnosc"
+      ]
+    },
+    {
+      "id": "41",
+      "obrazek": null,
+      "swiat": null,
+      "bramka": null,
+      "typ": null,
+      "poprawna": null,
+      "aktywne": false,
+      "uwagi": "WYLACZONE: brak 41.png; tresc identyczna z 42.png (duplikat) - nie odtwarzac"
+    },
+    {
+      "id": "42",
+      "obrazek": "assets/zadania/42.png",
+      "swiat": 4,
+      "bramka": 2,
+      "typ": "ABCD",
+      "poprawna": "B",
+      "aktywne": true,
+      "uwagi": "",
+      "wrog": "sensei",
+      "trudnosc": 3,
+      "tagi": [
+        "potegi",
+        "pulapka-dodawania"
+      ]
+    },
+    {
+      "id": "43",
+      "obrazek": "assets/zadania/43.png",
+      "swiat": 3,
+      "bramka": 8,
+      "typ": "ABCD",
+      "poprawna": "C",
+      "aktywne": true,
+      "uwagi": "",
+      "wrog": "duch",
+      "trudnosc": 1,
+      "tagi": [
+        "pierwiastki"
+      ]
+    },
+    {
+      "id": "44",
+      "obrazek": "assets/zadania/44.png",
+      "swiat": 3,
+      "bramka": 13,
+      "typ": "LUKI2",
+      "poprawna": [
+        "B",
+        "C"
+      ],
+      "aktywne": true,
+      "uwagi": "luka I: wybor A/B, luka II: wybor C/D",
+      "wrog": "duch",
+      "trudnosc": 2,
+      "tagi": [
+        "pierwiastki",
+        "szacowanie"
+      ]
+    },
+    {
+      "id": "45",
+      "obrazek": "assets/zadania/45.png",
+      "swiat": 3,
+      "bramka": 4,
+      "typ": "ABCD",
+      "poprawna": "C",
+      "aktywne": true,
+      "uwagi": "",
+      "wrog": "duch",
+      "trudnosc": 1,
+      "tagi": [
+        "pierwiastki",
+        "os-liczbowa"
+      ]
+    }
+  ]
+}

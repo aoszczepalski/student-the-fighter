@@ -1,0 +1,13 @@
+# Stan prac
+
+| Faza | Stan | Dowód |
+|---|---|---|
+| 0. Rekonesans | zrobione | `docs/ANALIZA.md` |
+| 1. Plan rundy | zrobione | `docs/PROJEKT_RUNDY.md` |
+| 2. Figma | w toku (brak logowania do Figmy) | |
+| 3. Prototyp | zrobione, tag `v0.1-prototyp` | `docs/PROTOTYP.md`, `prototyp/index.html` |
+| 4. Walka premium | zrobione, tag `v0.2-walka` | 57 testów jednostkowych, 5 testów E2E |
+| 5. Pogoda z API | do zrobienia | |
+| 6. Tryb lekcji i przygoda | do zrobienia | |
+| 7. Publikacja | do zrobienia | |
+| 8. Dokumentacja i oddanie | do zrobienia | |

@@ -3,126 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Student The Fighter - prototyp</title>
+<title>Student The Fighter: Ninja Potęg i Pierwiastków | matninja.pl</title>
+<link rel="icon" href="assets/ludziki/postawa.png">
+<meta name="description" content="Przeglądarkowa bijatyka z motywem studenckim. Arena zmienia wygląd według pogody w Warszawie (Open-Meteo). Tryb lekcji z zadaniami z potęg i pierwiastków.">
 <style>
-  html, body { margin: 0; height: 100%; background: #1A2238; font-family: system-ui, sans-serif; color: #FDF6E3; }
-  body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
-  canvas { background: #000; border: 4px solid #2C3E6B; border-radius: 8px; max-width: 96vw; }
-  .pasek { display: flex; gap: 16px; align-items: center; }
-  button { font: inherit; font-weight: 700; padding: 8px 16px; border-radius: 8px; border: 2px solid #FDF6E3; background: #2C3E6B; color: #FDF6E3; cursor: pointer; }
-  button[aria-pressed="true"] { background: #F1C40F; color: #1A2238; }
+  @font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:swap;src:url('assets/fonts/nunito-latin-ext-700-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:swap;src:url('assets/fonts/nunito-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:'Nunito';font-style:normal;font-weight:900;font-display:swap;src:url('assets/fonts/nunito-latin-ext-900-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:'Nunito';font-style:normal;font-weight:900;font-display:swap;src:url('assets/fonts/nunito-latin-900-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:'Nunito';font-style:normal;font-weight:800;font-display:swap;src:url('assets/fonts/nunito-latin-900-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+2190-2193}
+  @font-face{font-family:'Nunito';font-style:normal;font-weight:800;font-display:swap;src:url('assets/fonts/nunito-latin-ext-900-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+1E00-1E9F}
+  html, body { margin: 0; height: 100%; background: #1A2238; overflow: hidden; font-family: Nunito, system-ui, sans-serif; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  #gra { display: block; touch-action: manipulation; outline: none; }
+  #stopka { display: flex; gap: 18px; justify-content: center; align-items: center; padding: 6px 10px; color: #C8D3EA; font-size: 13px; font-weight: 700; }
+  #stopka a { color: #FDF6E3; }
 </style>
 </head>
 <body>
-<!-- Prototyp v0.1: proste figury, ręczny przełącznik pogody (później zastąpi go API). -->
-<canvas id="gra" width="960" height="540"></canvas>
-<div class="pasek">
-  <span>Pogoda areny:</span>
-  <button id="pogodnie" aria-pressed="true">pogodnie</button>
-  <button id="deszcz" aria-pressed="false">deszcz</button>
+<canvas id="gra" width="1280" height="720" tabindex="0" aria-label="Gra Student The Fighter. Strzałki ruch, spacja atak, Shift blok, Enter start."></canvas>
+<div id="stopka">
+  <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>
+  <span>(CC BY 4.0)</span>
+  <a href="testy.html">Autotest gry</a>
+  <a href="https://github.com/aoszczepalski/student-the-fighter" target="_blank" rel="noopener">Kod na GitHubie</a>
+  <span>matninja.pl</span>
 </div>
-<script>
-'use strict';
-const c = document.getElementById('gra').getContext('2d');
-const W = 960, H = 540, ZIEMIA = 440, LEWA = 20, PRAWA = 940;
-const ZASIEG = 110, OBRAZENIA = 10, PRZERWA = 450, BLOK = 0.3;
-let stan = 'start', pogoda = 'pogodnie', wynik = '', atakZadany = false;
-const klawisze = {};
-let gracz, wrog;
-
-function nowaPostac(x, kolor) {
-  return { x, w: 60, h: 120, hp: 100, kolor, przerwa: 0, blok: false, atak: 0, patrzy: 1 };
-}
-function reset() {
-  gracz = nowaPostac(200, '#F1C40F');
-  wrog = nowaPostac(700, '#6C3483');
-  wynik = '';
-}
-function odleglosc(a, b) {
-  return Math.max(0, Math.abs(a.x - b.x) - (a.w + b.w) / 2);
-}
-function atakuj(a, b) {
-  if (a.przerwa > 0) return;
-  a.przerwa = PRZERWA; a.atak = 120;
-  if (odleglosc(a, b) <= ZASIEG) {
-    const dmg = b.blok ? Math.ceil(OBRAZENIA * BLOK) : OBRAZENIA;
-    b.hp = Math.max(0, b.hp - dmg);
-  }
-}
-function krok(dt) {
-  if (stan !== 'runda') return;
-  // gracz
-  gracz.blok = !!klawisze.Shift;
-  const v = (gracz.blok ? 0.5 : 1) * 300 * dt / 1000;
-  if (klawisze.ArrowLeft) gracz.x -= v;
-  if (klawisze.ArrowRight) gracz.x += v;
-  if (atakZadany) { atakZadany = false; atakuj(gracz, wrog); }
-  // przeciwnik: zbliża się i atakuje w zasięgu
-  const d = odleglosc(wrog, gracz);
-  if (d > ZASIEG - 10) wrog.x += Math.sign(gracz.x - wrog.x) * 180 * dt / 1000;
-  else if (Math.random() < 0.03) atakuj(wrog, gracz);
-  // granice areny i brak przenikania
-  for (const p of [gracz, wrog]) p.x = Math.min(PRAWA - p.w / 2, Math.max(LEWA + p.w / 2, p.x));
-  if (odleglosc(gracz, wrog) === 0 && Math.abs(gracz.x - wrog.x) < (gracz.w + wrog.w) / 2) {
-    const s = Math.sign(gracz.x - wrog.x) || -1;
-    gracz.x = wrog.x + s * (gracz.w + wrog.w) / 2;
-    gracz.x = Math.min(PRAWA - gracz.w / 2, Math.max(LEWA + gracz.w / 2, gracz.x));
-  }
-  gracz.patrzy = Math.sign(wrog.x - gracz.x) || 1; wrog.patrzy = -gracz.patrzy;
-  for (const p of [gracz, wrog]) { p.przerwa = Math.max(0, p.przerwa - dt); p.atak = Math.max(0, p.atak - dt); }
-  if (gracz.hp <= 0 || wrog.hp <= 0) { stan = 'wynik'; wynik = gracz.hp > 0 ? 'Wygrana!' : 'Przegrana'; }
-}
-function rysujPostac(p) {
-  c.fillStyle = p.kolor;
-  c.fillRect(p.x - p.w / 2, ZIEMIA - p.h, p.w, p.h);
-  c.beginPath(); c.arc(p.x, ZIEMIA - p.h - 22, 22, 0, 7); c.fill();
-  if (p.atak > 0) { c.fillRect(p.x + p.patrzy * p.w / 2, ZIEMIA - 90, p.patrzy * ZASIEG, 12); }
-  if (p.blok) { c.strokeStyle = '#FDF6E3'; c.lineWidth = 5; c.strokeRect(p.x + p.patrzy * 34 - 6, ZIEMIA - 120, 12, 90); }
-}
-function pasek(x, hp, kolor, nazwa) {
-  c.fillStyle = '#FDF6E3'; c.fillRect(x, 20, 300, 28);
-  c.fillStyle = kolor; c.fillRect(x + 3, 23, 294 * hp / 100, 22);
-  c.fillStyle = '#FDF6E3'; c.font = '700 18px system-ui'; c.textAlign = x < W / 2 ? 'left' : 'right';
-  c.fillText(nazwa + ' ' + hp, x < W / 2 ? x : x + 300, 70);
-}
-function rysuj() {
-  const deszcz = pogoda === 'deszcz';
-  c.fillStyle = deszcz ? '#33415C' : '#9BD3F2'; c.fillRect(0, 0, W, H);
-  c.fillStyle = deszcz ? '#3B4A3F' : '#7CBF6B'; c.fillRect(0, ZIEMIA, W, H - ZIEMIA);
-  if (deszcz) { c.strokeStyle = 'rgba(220,230,255,0.6)'; c.lineWidth = 2;
-    for (let i = 0; i < 80; i++) { const x = (i * 97 + performance.now() / 3) % W, y = (i * 53 + performance.now() / 2) % ZIEMIA; c.beginPath(); c.moveTo(x, y); c.lineTo(x - 4, y + 14); c.stroke(); } }
-  else { c.fillStyle = '#FFE680'; c.beginPath(); c.arc(820, 90, 40, 0, 7); c.fill(); }
-  c.textAlign = 'center'; c.fillStyle = '#FDF6E3'; c.font = '700 20px system-ui';
-  c.fillText('Pogoda: ' + pogoda, W / 2, 40);
-  if (stan === 'start') {
-    c.font = '900 48px system-ui'; c.fillText('STUDENT THE FIGHTER', W / 2, 200);
-    c.font = '700 22px system-ui';
-    c.fillText('Strzałki: ruch   Spacja: atak   Shift: blok', W / 2, 260);
-    c.fillText('[Enter] START', W / 2, 320);
-    return;
-  }
-  rysujPostac(gracz); rysujPostac(wrog);
-  pasek(20, gracz.hp, '#F1C40F', 'Student'); pasek(W - 320, wrog.hp, '#6C3483', 'Sesja');
-  if (stan === 'wynik') {
-    c.fillStyle = 'rgba(0,0,0,0.6)'; c.fillRect(0, 0, W, H);
-    c.fillStyle = '#FDF6E3'; c.textAlign = 'center'; c.font = '900 56px system-ui'; c.fillText(wynik, W / 2, 240);
-    c.font = '700 22px system-ui'; c.fillText('[Enter] Zagraj ponownie', W / 2, 300);
-  }
-}
-addEventListener('keydown', e => {
-  klawisze[e.key] = true;
-  if (e.key === ' ' && stan === 'runda') atakZadany = true;
-  if (e.key === 'Enter' && stan !== 'runda') { reset(); stan = 'runda'; }
-  if ([' ', 'ArrowLeft', 'ArrowRight', 'ArrowUp'].includes(e.key)) e.preventDefault();
-});
-addEventListener('keyup', e => { klawisze[e.key] = false; });
-for (const id of ['pogodnie', 'deszcz']) document.getElementById(id).onclick = () => {
-  pogoda = id;
-  for (const b of document.querySelectorAll('.pasek button')) b.setAttribute('aria-pressed', String(b.id === id));
-};
-reset();
-let t0 = performance.now();
-(function petla(t) { krok(Math.min(50, t - t0)); t0 = t; rysuj(); requestAnimationFrame(petla); })(t0);
-</script>
+<script type="module" src="src/main.js"></script>
 </body>
 </html>
