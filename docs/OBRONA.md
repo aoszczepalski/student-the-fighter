@@ -5,7 +5,7 @@ Jedna strona. Przeczytaj przed zajęciami, na pokazie trzymaj otwartą.
 ## 1. Pokaz w 90 sekund
 
 1. **Start (10 s).** Otwórz link do gry. Powiedz: "Bijatyka w przeglądarce, Student Ninja kontra Sensei Sesja. Pod tytułem widać pogodę w Warszawie z API Open-Meteo."
-2. **Typowa ścieżka (35 s).** Enter. Strzałkami podejdź, spacja to cios, Shift to blok. Pokaż paski zdrowia i etykietę pogody nad areną, np. "Warszawa: pochmurno (kod 3)". Doprowadź do końca rundy (na poziomie łatwym zwykle 7-10 s).
+2. **Typowa ścieżka (35 s).** Enter. Strzałkami podejdź, spacja to cios, Shift to blok. Pokaż paski zdrowia i etykietę pogody nad areną, np. "Warszawa: pochmurno (kod 3)". Doprowadź do końca rundy (na poziomie bardzo łatwym, adres z `?poziom=pokaz`, zwykle ok. 6 s).
 3. **Wynik i druga runda (10 s).** Ekran wyniku ze statystykami, Enter: druga runda od zera (pełne zdrowie, pozycje startowe, zegar 99).
 4. **Dwa wyglądy areny (10 s).** Dopisz do adresu `?pogoda=deszcz` (deszcz, kałuże, zapalone okna), potem `?pogoda=pogodnie`.
 5. **Przypadek błędu (20 s).** F12, zakładka Network, odśwież, prawy klik na żądaniu `api.open-meteo.com`, "Block request URL", odśwież stronę. Na ekranie: "Nie udało się pobrać pogody. Gramy na arenie domyślnej." Enter i zagraj: runda działa normalnie.
@@ -41,7 +41,7 @@ Warstwa nad nią, `pobierzPogode` (ten sam plik), łapie błędy sieci, kody HTT
 
 ## 3. Jak sprawdziłem, że to działa
 
-- **Testy jednostkowe** (`npm test`, 65 testów, plik `tests/spec/pogoda.spec.js`):
+- **Testy jednostkowe** (`npm test`, 66 testów, plik `tests/spec/pogoda.spec.js`):
   - "pogoda: każdy kod WMO 0-99 mapuje się poprawnie albo jest odrzucany" (pętla po 100 kodach),
   - "pogoda: prawdziwa zapisana odpowiedź Open-Meteo parsuje się" (prawdziwa odpowiedź z 13.12.2026 w `tests/fixtures`),
   - "pogoda: nieczytelne odpowiedzi (brak pola, null, string, pusty obiekt, tablica) są odrzucane" (14 złych przypadków),

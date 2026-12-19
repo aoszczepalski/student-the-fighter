@@ -37,6 +37,7 @@ export const KROK_S = 1 / 120;
 
 /** Poziomy przeciwnika. przerwaDodMs wydłuża jego cooldown, reakcjaMs to czas między decyzjami. */
 export const AI_POZIOMY = {
+  pokaz:  { nazwa: 'bardzo łatwy', reakcjaMs: 750, blokSzansa: 0.12, atakSzansa: 0.35, predkosc: 0.50, przerwaDodMs: 900, cofanieSzansa: 0.05, karanie: 0.08, skokSzansa: 0.00, zamachMs: 420 },
   latwy:  { nazwa: 'łatwy',  reakcjaMs: 480, blokSzansa: 0.42, atakSzansa: 0.50, predkosc: 0.65, przerwaDodMs: 450, cofanieSzansa: 0.08, karanie: 0.30, skokSzansa: 0.00, zamachMs: 300 },
   sredni: { nazwa: 'średni', reakcjaMs: 300, blokSzansa: 0.62, atakSzansa: 0.70, predkosc: 0.85, przerwaDodMs: 200, cofanieSzansa: 0.14, karanie: 0.65, skokSzansa: 0.04, zamachMs: 240 },
   trudny: { nazwa: 'trudny', reakcjaMs: 170, blokSzansa: 0.76, atakSzansa: 0.90, predkosc: 1.00, przerwaDodMs: 60,  cofanieSzansa: 0.18, karanie: 0.95, skokSzansa: 0.08, zamachMs: 180 }

@@ -139,4 +139,22 @@ export default function (t) {
       assert.ok(wygrane <= 2, poziom + ': ciągły blok wygrał ' + wygrane + '/10');
     }
   });
+
+  t('poziom pokazowy: samo podchodzenie i spacja wygrywa pewnie (do prezentacji)', () => {
+    let wygrane = 0, minHp = 100;
+    for (let seed = 1; seed <= 20; seed++) {
+      const r = new Runda({ poziom: 'pokaz', seed });
+      let t = 0, nast = 0;
+      while (r.faza !== 'koniec' && t < 120) {
+        const g = r.gracz, w = r.wrog;
+        const blisko = Math.abs(w.x - g.x) - WALKA.szerokosc <= WALKA.zasieg - 10;
+        const wej = { prawo: !blisko && w.x > g.x, lewo: !blisko && w.x < g.x };
+        if (t >= nast) { nast = t + 0.25; if (blisko) wej.atak = true; }
+        r.krok(KROK_S, wej); t += KROK_S;
+      }
+      if (r.wynik === 'wygrana') { wygrane++; minHp = Math.min(minHp, r.gracz.hp); }
+    }
+    assert.ok(wygrane === 20, 'pokaz: wygrane ' + wygrane + '/20');
+    assert.ok(minHp >= 50, 'pokaz: najniższe zdrowie gracza po wygranej ' + minHp);
+  });
 }

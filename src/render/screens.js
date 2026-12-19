@@ -18,7 +18,7 @@ export const OPCJE_POGODY = [
   { id: 'pogodnie', nazwa: 'pogodnie (ręcznie)' },
   { id: 'deszcz', nazwa: 'deszcz (ręcznie)' }
 ];
-export const POZIOMY = ['latwy', 'sredni', 'trudny'];
+export const POZIOMY = ['pokaz', 'latwy', 'sredni', 'trudny'];
 export const MENU = [
   { id: 'walka', etyk: 'WALKA' },
   { id: 'lekcja', etyk: 'TRYB LEKCJI' },

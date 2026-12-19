@@ -58,7 +58,7 @@ let mysz = { x: -1, y: -1 };
 let wczytano = false;
 
 const ui = {
-  ekran: 'menu', wybor: 0, poziom: 'sredni',
+  ekran: 'menu', wybor: 0, poziom: POZIOMY.includes(parametry.get('poziom')) ? parametry.get('poziom') : 'sredni',   // ?poziom=pokaz: bardzo łatwy od startu
   trybPogody: (PARAM_POGODY === 'pogodnie' || PARAM_POGODY === 'deszcz') && !FUNKCJE.pogodaApi ? PARAM_POGODY : (FUNKCJE.pogodaApi ? 'api' : 'pogodnie'),
   tryb: 'walka', swiaty: { 1: true, 2: true, 3: true, 4: true }, liczbaZadan: {},
   projektor: false, skala: 1, przyciski: [], skopiowano: false

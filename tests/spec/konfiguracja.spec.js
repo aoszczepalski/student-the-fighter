@@ -18,7 +18,7 @@ export default function (t) {
   });
 
   t('konfiguracja: trzy poziomy przeciwnika, trudniejszy reaguje szybciej', () => {
-    assert.gleboko(Object.keys(AI_POZIOMY), ['latwy', 'sredni', 'trudny']);
-    assert.ok(AI_POZIOMY.latwy.reakcjaMs > AI_POZIOMY.sredni.reakcjaMs && AI_POZIOMY.sredni.reakcjaMs > AI_POZIOMY.trudny.reakcjaMs);
+    assert.gleboko(Object.keys(AI_POZIOMY), ['pokaz', 'latwy', 'sredni', 'trudny']);
+    assert.ok(AI_POZIOMY.pokaz.reakcjaMs > AI_POZIOMY.latwy.reakcjaMs && AI_POZIOMY.latwy.reakcjaMs > AI_POZIOMY.sredni.reakcjaMs && AI_POZIOMY.sredni.reakcjaMs > AI_POZIOMY.trudny.reakcjaMs);
   });
 }
