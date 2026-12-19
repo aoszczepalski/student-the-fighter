@@ -44,7 +44,7 @@ Całą rundę i kolejną rundę da się rozegrać samą klawiaturą. Mysz dział
 ## Tryby
 
 1. **WALKA**: tryb zaliczeniowy.
-2. **TRYB LEKCJI** (na korepetycje): nauczyciel wybiera działy (Dojo Potęg, Kosmiczna Notacja, Bambusowy Las Pierwiastków, Finał). Pierwszy zwój pojawia się po 5 s walki, kolejne co 15 s albo po 3 trafieniach z rzędu. Gracz podchodzi i wciska Enter: walka staje, otwiera się zadanie. Dobra odpowiedź to super cios (25 obrażeń) i +10 HP. Zła odpowiedź pokazuje poprawną przez 3 s, a przeciwnik jest wzmocniony przez 5 s. Na ekranie wyniku jest lista zadań dobrze i źle, przycisk K kopiuje ją do schowka. "Zagraj ponownie" kontynuuje tę samą lekcję: lista rośnie, a zadania się nie powtarzają.
+2. **TRYB LEKCJI** (na korepetycje): nauczyciel wybiera działy (Dojo Potęg, Kosmiczna Notacja, Bambusowy Las Pierwiastków, Finał). Pierwszy zwój pojawia się po 5 s walki, kolejne co 15 s albo po 3 trafieniach z rzędu. Gracz podchodzi i wciska Enter: walka staje, otwiera się zadanie. Dobra odpowiedź to super cios (25 obrażeń) i +10 HP. Zła odpowiedź pokazuje poprawną przez 3 s, a przeciwnik jest wzmocniony przez 5 s. Na ekranie wyniku jest lista zadań dobrze i źle, przycisk K kopiuje ją do schowka. "Zagraj ponownie" kontynuuje tę samą lekcję: lista rośnie, a zadania się nie powtarzają. Domyślnie kolejność zadań jest losowa; adres z `?kolejnosc=po-kolei` daje stałą kolejność działów i bramek, zgodną z wydrukowanym kluczem odpowiedzi.
 3. **PRZYGODA**: oryginalna gra "Ninja Potęg i Pierwiastków" bez zmian w zachowaniu (`przygoda/index.html`).
 
 ## Źródło pogody

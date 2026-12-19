@@ -41,7 +41,7 @@ Warstwa nad nią, `pobierzPogode` (ten sam plik), łapie błędy sieci, kody HTT
 
 ## 3. Jak sprawdziłem, że to działa
 
-- **Testy jednostkowe** (`npm test`, 66 testów, plik `tests/spec/pogoda.spec.js`):
+- **Testy jednostkowe** (`npm test`, 67 testów, plik `tests/spec/pogoda.spec.js`):
   - "pogoda: każdy kod WMO 0-99 mapuje się poprawnie albo jest odrzucany" (pętla po 100 kodach),
   - "pogoda: prawdziwa zapisana odpowiedź Open-Meteo parsuje się" (prawdziwa odpowiedź z 13.12.2026 w `tests/fixtures`),
   - "pogoda: nieczytelne odpowiedzi (brak pola, null, string, pusty obiekt, tablica) są odrzucane" (14 złych przypadków),

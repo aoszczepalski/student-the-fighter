@@ -83,4 +83,12 @@ export default function (t, zasoby) {
     for (let i = 0; i < 60; i++) r.krok(0.1, {});
     assert.rowne(r.wzmocnienieWroga, 0);
   });
+
+  t('lekcja: ?kolejnosc=po-kolei daje stałą kolejność działów i bramek (zgodną z kluczem odpowiedzi)', async () => {
+    const zad = await wczytaj();
+    const l = new Lekcja({ zadania: zad, seed: 123, poKolei: true });
+    assert.gleboko(l.kolejka.map(z => z.id), zad.map(z => z.id));
+    const l2 = new Lekcja({ zadania: zad, seed: 999, poKolei: true });
+    assert.gleboko(l2.kolejka.map(z => z.id), zad.map(z => z.id));
+  });
 }

@@ -104,7 +104,7 @@ function startRundy(kontynuujLekcje = false) {
     if (lekcja && kontynuujLekcje) lekcja.nowaRunda();
     else {
       const wybrane = filtrujSwiaty(zadaniaWszystkie, [1, 2, 3, 4].filter(s => ui.swiaty[s]));
-      lekcja = new Lekcja({ zadania: wybrane, seed: SEED + licznikRund });
+      lekcja = new Lekcja({ zadania: wybrane, seed: SEED + licznikRund, poKolei: parametry.get('kolejnosc') === 'po-kolei' });
     }
   } else lekcja = null;
   efekty.pokazNapis('RUNDA ' + licznikRund, 0.9, POSTACIE_VS);

@@ -5,16 +5,17 @@ import { utworzRng } from './rng.js';
 import { tekstOdpowiedzi } from './questions.js';
 
 export class Lekcja {
-  constructor({ zadania = [], seed = 7 } = {}) {
+  constructor({ zadania = [], seed = 7, poKolei = false } = {}) {
     this.wszystkie = zadania.slice();
     this.seed = seed;
+    this.poKolei = poKolei;      // true: zadania w stałej kolejności działów i bramek (pod wydrukowany klucz odpowiedzi)
     this.reset();
   }
 
   reset() {
     this.rng = utworzRng(this.seed);
     this.kolejka = this.wszystkie.slice();
-    for (let i = this.kolejka.length - 1; i > 0; i--) {     // tasowanie Fishera-Yatesa
+    for (let i = this.poKolei ? 0 : this.kolejka.length - 1; i > 0; i--) {     // tasowanie Fishera-Yatesa (pomijane przy poKolei)
       const j = Math.floor(this.rng() * (i + 1));
       [this.kolejka[i], this.kolejka[j]] = [this.kolejka[j], this.kolejka[i]];
     }
